@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>بنك أسئلة مبادئ التسويق | معاهد العبور</title>
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-yellow: #FEEA6B;
+      --ink: #111827;
+      --surface: #FFFFFF;
+      --cream: #FFFDF5;
+      --green-dark: #14532D;
+      --green-mid: #15803D;
+      --green-soft: #E8F8EE;
+      --red-dark: #B91C1C;
+      --red-soft: #FDECEC;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-yellow);
+      background-image: radial-gradient(rgba(17, 24, 39, 0.08) 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    body.font-large {
+      font-size: 1.08rem;
+    }
+
+    /* Neo-Brutalist Core Surfaces */
+    .neo-card {
+      background: var(--surface);
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 0 6px 0 var(--ink);
+    }
+
+    .neo-pill {
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      box-shadow: 0 3px 0 var(--ink);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .neo-btn {
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 0 4px 0 var(--ink);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .neo-btn:active:not(:disabled),
+    .neo-pill-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    /* Stat Bars inside Hero Card */
+    .stat-bar {
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    /* True / False & MCQ Buttons */
+    .tf-btn-true {
+      background: #E8F8EE;
+      color: #15803D;
+      border: 2.5px solid #166534;
+      box-shadow: 0 4px 0 #166534;
+    }
+    .tf-btn-false {
+      background: #FDECEC;
+      color: #B91C1C;
+      border: 2.5px solid #991B1B;
+      box-shadow: 0 4px 0 #991B1B;
+    }
+    .tf-btn-selected-correct {
+      background: #14532D !important;
+      color: #FFFFFF !important;
+      border: 2.5px solid #111827 !important;
+      box-shadow: 0 3px 0 #111827 !important;
+    }
+    .tf-btn-selected-wrong {
+      background: #B91C1C !important;
+      color: #FFFFFF !important;
+      border: 2.5px solid #111827 !important;
+      box-shadow: 0 3px 0 #111827 !important;
+    }
+    .tf-btn-reveal-correct {
+      background: #ECFDF5 !important;
+      color: #15803D !important;
+      border: 2.5px dashed #15803D !important;
+      box-shadow: none !important;
+    }
+
+    .mcq-opt {
+      background: #FFFDF7;
+      color: #111827;
+      border: 2.5px solid #111827;
+      box-shadow: 0 3px 0 #111827;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+    }
+    .mcq-opt:hover:not(:disabled) {
+      background: #FEF9C3;
+    }
+    .mcq-opt:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #111827;
+    }
+
+    /* Sticky Top Header */
+    .sticky-header {
+      background: rgba(254, 234, 107, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 3px solid var(--ink);
+    }
+
+    /* Highlight Pulse for Jump-to-Unanswered */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 6px 0 #111827; transform: scale(1); }
+      50% { box-shadow: 0 0 0 6px #F59E0B, 0 6px 0 #111827; transform: scale(1.015); }
+    }
+    .highlight-pulse {
+      animation: pulseGlow 0.65s ease-in-out 2;
+    }
+
+    /* Comic Sunburst Modal Backdrop */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .sunburst-rays {
+      position: absolute;
+      width: 240vmax;
+      height: 240vmax;
+      top: 50%;
+      left: 50%;
+      margin-top: -120vmax;
+      margin-left: -120vmax;
+      animation: spinSlow 24s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes modalPop {
+      0% { transform: scale(0.65) rotate(-3deg); opacity: 0; }
+      65% { transform: scale(1.05) rotate(1deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .modal-pop {
+      animation: modalPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-bob {
+      animation: floatBob 2.2s ease-in-out infinite;
+    }
+
+    /* Confetti Piece */
+    @keyframes confettiFall {
+      0% { transform: translateY(-20vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: 0;
+      z-index: 9999;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+
+    /* Hide scrollbar for clean pill rows */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="pb-16">
+
+  <!-- STICKY TOP HEADER BAR -->
+  <header class="sticky-header fixed top-0 left-0 right-0 z-40 px-3 py-2.5">
+    <div class="max-w-[620px] mx-auto flex items-center justify-between gap-2">
+      <!-- RTL Start (Right): Scroll to top arrow -->
+      <button onclick="scrollToTop()" title="العودة للأعلى"
+        class="neo-pill neo-pill-btn bg-white w-10 h-10 flex items-center justify-center font-black text-lg shrink-0">
+        →
+      </button>
+
+      <!-- Center Status Pills -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+        <div id="header-correct-pill" class="neo-pill bg-[#DCFCE7] text-[#14532D] px-2.5 py-1 text-xs sm:text-sm font-black whitespace-nowrap">
+          0 ✓
+        </div>
+        <div id="header-wrong-pill" class="neo-pill bg-[#FEE2E2] text-[#B91C1C] px-2.5 py-1 text-xs sm:text-sm font-black whitespace-nowrap">
+          0 ✗
+        </div>
+        <div id="header-streak-pill" title="سلسلة الإجابات الصحيحة المتتالية"
+          class="neo-pill bg-[#FFEDD5] text-[#C2410C] px-2.5 py-1 text-xs sm:text-sm font-black whitespace-nowrap flex items-center gap-1">
+          <span id="header-streak-text">0/5</span>
+          <span>🔥</span>
+        </div>
+      </div>
+
+      <!-- RTL End (Left): Reset & Settings -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="openResetConfirm()" title="إعادة ضبط القسم الحالي"
+          class="neo-pill neo-pill-btn bg-[#FEF3C7] w-10 h-10 flex items-center justify-center font-black text-lg">
+          ↻
+        </button>
+        <button onclick="openSettings()" title="الإعدادات"
+          class="neo-pill neo-pill-btn bg-white w-10 h-10 flex items-center justify-center font-black text-lg">
+          ⚙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-[620px] mx-auto px-3 pt-20 space-y-5">
+
+    <!-- HERO CARD -->
+    <section id="hero-card" class="neo-card p-4 sm:p-5">
+      <div class="text-center space-y-1.5 mb-4">
+        <div class="text-[11px] sm:text-xs font-extrabold tracking-widest text-[#6B7280] uppercase">
+          MARKETING PRINCIPLES QUIZ
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-black text-[#111827] leading-tight">
+          بنك أسئلة مبادئ التسويق
+        </h1>
+        <p id="hero-subtitle" class="text-sm sm:text-base font-bold text-[#374151]">
+          أسئلة صح وغلط لمادة مبادئ التسويق
+        </p>
+        <div class="inline-block bg-[#FEF9C3] border-2 border-[#111827] rounded-full px-3 py-0.5 text-[11px] sm:text-xs font-bold text-[#111827]">
+          معاهد العبور - الفرقة الثانية إدارة أعمال | م1 إلى م14 (عدا م10)
+        </div>
+      </div>
+
+      <!-- 3 SECTION TABS -->
+      <div class="grid grid-cols-3 gap-2 mb-4">
+        <button id="tab-tf" onclick="switchTab('tf')"
+          class="neo-btn px-2 py-2.5 text-xs sm:text-sm font-black flex flex-col items-center justify-center gap-1">
+          <span>✓✗ صح وغلط</span>
+          <span id="badge-tf" class="text-[11px] px-2 py-0.5 rounded-full font-black">60</span>
+        </button>
+        <button id="tab-mcq" onclick="switchTab('mcq')"
+          class="neo-btn px-2 py-2.5 text-xs sm:text-sm font-black flex flex-col items-center justify-center gap-1">
+          <span>🔘 اختر</span>
+          <span id="badge-mcq" class="text-[11px] px-2 py-0.5 rounded-full font-black">36</span>
+        </button>
+        <button id="tab-essay" onclick="switchTab('essay')"
+          class="neo-btn px-2 py-2.5 text-xs sm:text-sm font-black flex flex-col items-center justify-center gap-1">
+          <span>📝 مقالي</span>
+          <span id="badge-essay" class="text-[11px] px-2 py-0.5 rounded-full font-black">16</span>
+        </button>
+      </div>
+
+      <!-- 5 STACKED PASTEL STAT BARS -->
+      <div class="space-y-2.5">
+        <div class="stat-bar bg-[#FFFDF2] px-4 py-2.5 flex items-center justify-between">
+          <span class="text-sm font-extrabold text-[#111827]">إجمالي الأسئلة</span>
+          <span id="stat-total" class="text-xl font-black text-[#111827]">60</span>
+        </div>
+        <div class="stat-bar bg-[#DBEAFE] px-4 py-2.5 flex items-center justify-between">
+          <span id="stat-answered-label" class="text-sm font-extrabold text-[#1E3A8A]">أجيب عنها</span>
+          <span id="stat-answered" class="text-xl font-black text-[#1E3A8A]">0</span>
+        </div>
+        <div class="stat-bar bg-[#FEF08A] px-4 py-2.5 flex items-center justify-between">
+          <span class="text-sm font-extrabold text-[#713F12]">المتبقي</span>
+          <span id="stat-remaining" class="text-xl font-black text-[#713F12]">60</span>
+        </div>
+        <div class="stat-bar bg-[#DCFCE7] px-4 py-2.5 flex items-center justify-between">
+          <span class="text-sm font-extrabold text-[#14532D]">أعلى سلسلة إجابات صحيحة</span>
+          <span id="stat-max-correct" class="text-xl font-black text-[#14532D]">0</span>
+        </div>
+        <div class="stat-bar bg-[#FEE2E2] px-4 py-2.5 flex items-center justify-between">
+          <span class="text-sm font-extrabold text-[#7F1D1D]">أعلى سلسلة أخطاء متتالية</span>
+          <span id="stat-max-wrong" class="text-xl font-black text-[#7F1D1D]">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER, SEARCH & NAVIGATION PANEL -->
+    <section class="neo-card p-3.5 sm:p-4 space-y-3">
+      <!-- Filter Pills -->
+      <div class="flex flex-wrap gap-1.5" id="filter-pills">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Jump to Unanswered Button -->
+      <button onclick="jumpToFirstUnanswered()"
+        class="neo-btn w-full bg-[#1D3557] hover:bg-[#152842] text-white py-2.5 px-4 text-sm font-black flex items-center justify-center gap-2">
+        <span>⚡</span>
+        <span>اذهب لسؤال لم يُحل</span>
+      </button>
+
+      <!-- Lecture Filter Dropdown -->
+      <select id="lecture-filter" onchange="onLectureChange(this.value)"
+        class="w-full border-2.5 border-[#111827] rounded-xl px-3 py-2 text-sm font-bold bg-[#FFFDF5] text-[#111827] focus:outline-none"
+        style="border-width: 2.5px;">
+        <option value="all">📚 جميع المحاضرات (1 إلى 14 عدا 10)</option>
+        <option value="م1">المحاضرة 1: مفهوم التسويق وأساسياته</option>
+        <option value="م2">المحاضرة 2: تطور الفكر التسويقي</option>
+        <option value="م3">المحاضرة 3: البيئة التسويقية</option>
+        <option value="م4">المحاضرة 4: المزيج التسويقي (1) - المنتج</option>
+        <option value="م5">المحاضرة 5: المزيج التسويقي (2) - السعر</option>
+        <option value="م6">المحاضرة 6: المزيج التسويقي (3) - المكان والتوزيع</option>
+        <option value="م7">المحاضرة 7: الترويج والنماذج الممتدة</option>
+        <option value="م8">المحاضرة 8: التخطيط الاستراتيجي للتسويق</option>
+        <option value="م9">المحاضرة 9: صياغة استراتيجية التسويق</option>
+        <option value="م11">المحاضرة 11: التسويق الإلكتروني</option>
+        <option value="م12">المحاضرة 12: أنواع التسويق الإلكتروني</option>
+        <option value="م13">المحاضرة 13: الذكاء الاصطناعي في التسويق</option>
+        <option value="م14">المحاضرة 14: تطبيق عملي SmartTech</option>
+      </select>
+
+      <!-- Search Bar -->
+      <div class="relative">
+        <input id="search-input" type="text" oninput="onSearchInput(this.value)"
+          placeholder="ابحث في الأسئلة (مثال: كوتلر، التسعير، SWOT، الذكاء الاصطناعي...)"
+          class="w-full border-[#111827] rounded-full px-4 py-2 text-sm font-bold bg-white text-[#111827] placeholder-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+          style="border-width: 2.5px;" />
+      </div>
+    </section>
+
+    <!-- QUESTIONS FEED -->
+    <section id="questions-container" class="space-y-4">
+      <!-- Rendered dynamically by JS -->
+    </section>
+
+    <!-- FINAL SUMMARY CARD -->
+    <section id="summary-card" class="bg-[#0F172A] text-white border-[3.5px] border-black rounded-[24px] p-5 space-y-4" style="box-shadow: 0 7px 0 #000;">
+      <div class="text-center space-y-1">
+        <h2 class="text-2xl font-black text-[#FEEA6B]">ملخص نتيجتك في الاختبار</h2>
+        <p id="summary-subtitle" class="text-sm font-bold text-[#E2E8F0]">
+          أجب عن جميع الأسئلة ليظهر تقييمك النهائي الكوميدي!
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-[#FFFDF5] text-[#111827] border-[2.5px] border-black rounded-2xl p-3 text-center">
+          <div class="text-xs font-extrabold text-[#475569]">النتيجة</div>
+          <div id="sum-score" class="text-2xl font-black mt-0.5">0 / 60</div>
+        </div>
+        <div class="bg-[#FFFDF5] text-[#111827] border-[2.5px] border-black rounded-2xl p-3 text-center">
+          <div class="text-xs font-extrabold text-[#475569]">النسبة المئوية</div>
+          <div id="sum-percent" class="text-2xl font-black mt-0.5">0%</div>
+        </div>
+        <div class="bg-[#FFFDF5] text-[#111827] border-[2.5px] border-black rounded-2xl p-3 text-center">
+          <div class="text-xs font-extrabold text-[#475569]">أخطاؤك الكلية</div>
+          <div id="sum-wrong" class="text-2xl font-black text-[#B91C1C] mt-0.5">0</div>
+        </div>
+        <div class="bg-[#FFFDF5] text-[#111827] border-[2.5px] border-black rounded-2xl p-3 text-center">
+          <div class="text-xs font-extrabold text-[#475569]">أعلى سلسلة أخطاء</div>
+          <div id="sum-max-wrong" class="text-2xl font-black text-[#B91C1C] mt-0.5">0</div>
+        </div>
+      </div>
+      <button onclick="openResetConfirm()"
+        class="neo-btn w-full bg-[#FEEA6B] hover:bg-[#fde047] text-[#111827] py-3 text-base font-black">
+        ↻ إعادة الاختبار من البداية
+      </button>
+    </section>
+
+    <footer class="text-center text-xs font-extrabold text-[#374151] pt-2 pb-4">
+      مقرر مبادئ التسويق • معاهد العبور • أ.د. زياد خليل
+    </footer>
+  </main>
+
+  <!-- STREAK / WARNING COMIC POPUP MODAL -->
+  <div id="streak-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 overflow-hidden">
+    <!-- Rotating Sunburst Rays Backdrop -->
+    <div id="streak-backdrop" class="absolute inset-0 bg-[#111827]/70 overflow-hidden">
+      <div id="streak-rays" class="sunburst-rays"></div>
+    </div>
+
+    <!-- Centered Comic Card -->
+    <div id="streak-card" class="modal-pop relative z-10 w-full max-w-[360px] bg-[#FFFDF7] border-4 border-[#111827] rounded-[28px] p-6 text-center" style="box-shadow: 0 10px 0 #111827;">
+      <!-- Floating Rotated Sticker Tag -->
+      <div id="streak-sticker"
+        class="absolute -top-5 -left-2 border-[3px] border-[#111827] px-3 py-1 rounded-xl font-black text-sm tracking-wide text-[#111827]"
+        style="transform: rotate(-5deg); box-shadow: 3px 3px 0 #111827;">
+        !BEAST
+      </div>
+
+      <!-- Streak Pill Header -->
+      <div id="streak-pill"
+        class="inline-block border-[2.5px] border-[#111827] rounded-full px-4 py-1 text-sm font-black text-white mb-4 mt-1"
+        style="box-shadow: 0 3px 0 #111827;">
+        🔥 5 إجابات صحيحة متتالية
+      </div>
+
+      <!-- Custom Comic SVG Mascot -->
+      <div id="streak-svg-container" class="flex justify-center items-center my-2 float-bob">
+      </div>
+
+      <!-- Bold Title & Subtitle -->
+      <h3 id="streak-title" class="text-2xl font-black leading-snug mt-2 mb-1.5"></h3>
+      <p id="streak-sub" class="text-sm font-bold text-[#374151] leading-relaxed mb-5"></p>
+
+      <!-- Dismiss Button -->
+      <button id="streak-btn" onclick="closeStreakModal()"
+        class="neo-btn w-full py-3 text-base font-black text-white bg-[#14532D]">
+        كمّل يا وحش!
+      </button>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#111827]/70 backdrop-blur-sm">
+    <div class="modal-pop w-full max-w-[360px] bg-[#FFFDF7] border-4 border-[#111827] rounded-[24px] p-5 space-y-4" style="box-shadow: 0 8px 0 #111827;">
+      <div class="flex items-center justify-between border-b-2 border-[#111827] pb-2">
+        <h3 class="text-lg font-black">⚙ إعدادات الاختبار</h3>
+        <button onclick="closeSettings()" class="neo-pill bg-[#FEE2E2] w-8 h-8 font-black text-sm">✗</button>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Sound Toggle -->
+        <button onclick="toggleSetting('sound')"
+          class="w-full neo-btn bg-[#FFFDF2] px-4 py-3 flex items-center justify-between font-extrabold text-sm">
+          <span>🔊 المؤثرات الصوتية</span>
+          <span id="set-sound-badge" class="px-2.5 py-0.5 rounded-full text-xs font-black bg-[#14532D] text-white">شغال ✓</span>
+        </button>
+
+        <!-- Streak Popups Toggle -->
+        <button onclick="toggleSetting('popups')"
+          class="w-full neo-btn bg-[#FFFDF2] px-4 py-3 flex items-center justify-between font-extrabold text-sm">
+          <span>✨ رسائل التحفيز كل 5 صح</span>
+          <span id="set-popups-badge" class="px-2.5 py-0.5 rounded-full text-xs font-black bg-[#14532D] text-white">شغال ✓</span>
+        </button>
+
+        <!-- Font Size Toggle -->
+        <button onclick="toggleSetting('largeFont')"
+          class="w-full neo-btn bg-[#FFFDF2] px-4 py-3 flex items-center justify-between font-extrabold text-sm">
+          <span>🔤 حجم الخط</span>
+          <span id="set-font-badge" class="px-2.5 py-0.5 rounded-full text-xs font-black bg-[#DBEAFE] text-[#1E3A8A]">عادي</span>
+        </button>
+
+        <!-- Reset All Sections -->
+        <button onclick="openResetAllConfirm()"
+          class="w-full neo-btn bg-[#FEE2E2] text-[#B91C1C] px-4 py-3 font-black text-sm">
+          🗑️ إعادة ضبط جميع الأقسام بالكامل
+        </button>
+      </div>
+
+      <button onclick="closeSettings()"
+        class="neo-btn w-full bg-[#111827] text-white py-2.5 font-black text-sm">
+        تم
+      </button>
+    </div>
+  </div>
+
+  <!-- CUSTOM RESET CONFIRM MODAL -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#111827]/70 backdrop-blur-sm">
+    <div class="modal-pop w-full max-w-[340px] bg-[#FFFDF7] border-4 border-[#111827] rounded-[24px] p-5 text-center space-y-4" style="box-shadow: 0 8px 0 #111827;">
+      <div class="text-4xl">⚠️</div>
+      <h3 id="confirm-title" class="text-lg font-black text-[#111827]">إعادة ضبط التقدم؟</h3>
+      <p id="confirm-desc" class="text-sm font-bold text-[#374151]">سيتم مسح جميع إجابات هذا القسم للبدء من جديد.</p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="executeConfirmReset()"
+          class="neo-btn bg-[#B91C1C] text-white py-2.5 font-black text-sm">
+          نعم، امسح
+        </button>
+        <button onclick="closeConfirmModal()"
+          class="neo-btn bg-[#FFFDF2] text-[#111827] py-2.5 font-black text-sm">
+          إلغاء
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. QUESTION BANK DATA (Strictly verified from PDF - Lectures 1 to 14)
+    // =========================================================================
+
+    const TF_QUESTIONS = [
+      { id: 1, lecture: 'م1', q: 'يقتصر التسويق على أنشطة الإعلان والبيع فقط.', a: false, exp: 'التسويق نشاط استراتيجي ومنظومة متكاملة لا تقتصر على الإعلان أو البيع، بل تمثل حلقة الوصل بين المؤسسة والسوق.' },
+      { id: 2, lecture: 'م1', q: 'عرّف فيليب كوتلر التسويق بأنه عملية إدارية واجتماعية يحصل من خلالها الأفراد والمجموعات على ما يحتاجون إليه عبر إنتاج وتبادل المنتجات ذات القيمة مع الآخرين.', a: true, exp: 'تعريف فيليب كوتلر يركز على البعدين الإداري والاجتماعي وتبادل المنتجات ذات القيمة.' },
+      { id: 3, lecture: 'م1', q: 'الطلبات (Demands) تتحقق بمجرد وجود الرغبة في المنتج حتى دون توفر القدرة الشرائية.', a: false, exp: 'الطلبات هي ناتج الرغبة مضافاً إليها القدرة الشرائية والاستعداد الفعلي للشراء، وأحدهما وحده لا يكفي.' },
+      { id: 4, lecture: 'م1', q: 'يتحقق رضا العميل عندما تتوافق تجربة العميل مع توقعاته أو تتجاوزها، مما يزيد تكرار الشراء والولاء.', a: true, exp: 'تطابق التجربة أو تفوقها على التوقعات هو أساس رضا العميل والولاء.' },
+      { id: 5, lecture: 'م1', q: 'يمثل الشعور بالجوع مثالاً على الرغبات (Wants)، بينما تمثل الرغبة في تناول السمك أو اللحم مثالاً على الحاجات (Needs).', a: false, exp: 'العكس صحيح: الشعور بالجوع حاجة أساسية، أما اختيار السمك أو اللحم فهو رغبة لإشباع تلك الحاجة.' },
+      { id: 6, lecture: 'م2', q: 'يفترض مفهوم الإنتاج (Production) أن «كل ما ينتج يُباع» ويركز على الإنتاج الضخم وخفض التكاليف مع إهمال الجودة.', a: true, exp: 'مفهوم الإنتاج يفترض تفضيل العميل للمتوفر والرخيص ويهمل الجودة.' },
+      { id: 7, lecture: 'م2', q: 'يبدأ مفهوم البيع (Selling) بالسوق وتعتمد نظرته على مبدأ من الخارج للداخل.', a: false, exp: 'مفهوم البيع يبدأ بالمنتج لا بالسوق ويركز على الإعلان المكثف؛ أما مفهوم التسويق فهو الذي يعتمد نظرة من الخارج للداخل.' },
+      { id: 8, lecture: 'م2', q: 'يُعد التسويق الأخضر (Green Marketing) من أبرز تطبيقات مفهوم التسويق المجتمعي (Societal).', a: true, exp: 'يوازن التسويق المجتمعي بين أرباح الشركة ورغبات المستهلك ومصلحة المجتمع والبيئة.' },
+      { id: 9, lecture: 'م2', q: 'يؤدي التركيز المستمر على تحسين جودة المنتج فقط (مفهوم المنتج) إلى قصر النظر التسويقي وتجاهل حاجة العميل.', a: true, exp: 'التركيز الأعمى على المنتج وحده يؤدي لقصر النظر التسويقي.' },
+      { id: 10, lecture: 'م2', q: 'تقتصر أخلاقيات العصر الرقمي في التسويق على زيادة المبيعات دون التطرق لعدالة الخوارزميات أو حماية الأطفال.', a: false, exp: 'تشمل الأخلاقيات الرقمية الخصوصية، الشفافية، عدالة الخوارزميات، وحماية الفئات الضعيفة كالأطفال.' },
+      { id: 11, lecture: 'م3', q: 'تُعد عناصر البيئة الداخلية (5M\'s) قابلة للسيطرة، وتشمل: القوى البشرية، المال، الآلات، المواد، والوقت.', a: true, exp: 'هذه هي العوامل الخمسة الداخلية القابلة للسيطرة (Manpower, Money, Machinery, Materials, Minutes).' },
+      { id: 12, lecture: 'م3', q: 'يندرج الموردون والمنافسون والعملاء ضمن البيئة الداخلية للشركة.', a: false, exp: 'هذه العناصر تندرج ضمن البيئة الخارجية الخاصة أو الجزئية (Micro Environment) القريبة من العمل.' },
+      { id: 13, lecture: 'م3', q: 'يشمل تحليل البيئة الكلية (PESTELE) سبعة عوامل وهي: سياسية، اقتصادية، اجتماعية وثقافية، تكنولوجية، بيئية، قانونية، وأخلاقية.', a: true, exp: 'كل حرف في PESTELE يمثل أحد هذه العوامل السبعة.' },
+      { id: 14, lecture: 'م3', q: 'يساعد تحليل البيئة الخارجية على تحديد نقاط القوة والضعف، بينما يكشف التحليل الداخلي عن الفرص والتهديدات.', a: false, exp: 'العكس صحيح: الداخل يكشف القوة والضعف، والخارج يكشف الفرص والتهديدات.' },
+      { id: 15, lecture: 'م3', q: 'تدخل تشريعات التوظيف والتراخيص وحقوق الملكية الفكرية ضمن العامل القانوني (L) في نموذج PESTELE.', a: true, exp: 'والعامل الاقتصادي يغطي التضخم وأسعار الصرف والقدرة الإنفاقية.' },
+      { id: 16, lecture: 'م4', q: 'المستوى الأساسي للمنتج (Core) هو الفائدة الأساسية التي تلبي الحاجة، مثل وجبة الطعام لإشباع الجوع في المطعم.', a: true, exp: 'المستوى الأساسي يمثل المنفعة الجوهرية من المنتج.' },
+      { id: 17, lecture: 'م4', q: 'تندرج خدمات التوصيل والضمان وإذاعة المباريات في المطعم ضمن المستوى الملموس (Tangible) للمنتج.', a: false, exp: 'هذه خدمات إضافية تندرج ضمن المستوى المعزز (Augmented)، بينما الجودة والتصميم والتغليف هي المستوى الملموس.' },
+      { id: 18, lecture: 'م4', q: 'تُعد مرحلة النضج والتشبع أطول مراحل دورة حياة المنتج (PLC)، وفيها ينخفض معدل النمو وتستقر المبيعات.', a: true, exp: 'في مرحلة النضج يتم التركيز على تحسين الجودة وإقناع غير المستخدمين.' },
+      { id: 19, lecture: 'م4', q: 'تمثل فئة المتقاعسين (Laggards) النسبة الأكبر من فئات تبني المنتج الجديد بواقع 34%.', a: false, exp: 'المتقاعسون يمثلون 16% فقط، بينما الغالبية المتقدمة 34% والغالبية المتأخرة 34%.' },
+      { id: 20, lecture: 'م4', q: 'تبلغ نسبة فئة أوائل المشترين 13.5% وهي الفئة الأكثر تأثيراً بين فئات تبني المنتج الجديد.', a: true, exp: 'بينما المغامرون يمثلون 2.5% فقط.' },
+      { id: 21, lecture: 'م5', q: 'السعر هو العنصر الوحيد في المزيج التسويقي الذي يؤثر مباشرة وفورياً على الإيرادات.', a: true, exp: 'باقي عناصر المزيج تمثل تكاليف بينما السعر يولد الإيراد مباشرة.' },
+      { id: 22, lecture: 'م5', q: 'تعتمد استراتيجية اختراق السوق (Penetration) على البدء بأعلى سعر ممكن ثم خفضه تدريجياً.', a: false, exp: 'البدء بأعلى سعر ثم الخفض التدريجي هو استراتيجية القشط (Skimming)، أما الاختراق فيبدأ بسعر منخفض مؤقتاً لكسب حصة سوقية.' },
+      { id: 23, lecture: 'م5', q: 'يعتمد التسعير النفسي (Psychological) على التسعير الكسري للتأثير السلوكي مثل 19.99 بدلاً من 20.', a: true, exp: 'التسعير الكسري يجعل السعر يبدو أقل نفسياً لدى المستهلك.' },
+      { id: 24, lecture: 'م5', q: 'يمثل التسعير المرتفع جداً نسبة 33% من أخطاء التسعير الشائعة.', a: false, exp: 'التسعير المنخفض جداً هو الذي يمثل 33% من الأخطاء ويؤدي لخسارة رأس المال وشك العملاء في الجودة.' },
+      { id: 25, lecture: 'م5', q: 'تُستخدم الخوارزميات في التسعير الديناميكي (Dynamic) لتغيير الأسعار باستمرار حسب الطلب مثل الفنادق.', a: true, exp: 'السعر الديناميكي يتغير فورياً وفق مستويات الطلب.' },
+      { id: 26, lecture: 'م6', q: 'يحقق التوزيع ثلاث منافع أساسية وهي: المنفعة الزمانية، والمكانية، والحيازية.', a: true, exp: 'التوزيع يوصل المنتج في الوقت المناسب والمكان الملائم وينقل الملكية للعميل.' },
+      { id: 27, lecture: 'م6', q: 'يمتلك الوكلاء البضاعة بالكامل قبل بيعها للمستهلك النهائي ولا يعملون بنظام العمولة.', a: false, exp: 'الوكلاء يبيعون مقابل عمولة دون تملك البضاعة.' },
+      { id: 28, lecture: 'م6', q: 'يمنح التوزيع المباشر الشركة تحكماً كاملاً وتواصلاً مباشراً دون وجود وسطاء.', a: true, exp: 'يتم عبر المتاجر الخاصة، المعارض، مندوبي المبيعات، أو الإنترنت.' },
+      { id: 29, lecture: 'م6', q: 'يهدف التوزيع الحصري إلى توفير المنتج في معظم المنافذ التجارية لتوسيع الوجود.', a: false, exp: 'هذا هو التوزيع الشامل (المتكامل)؛ أما الحصري فيعتمد على وكيل أو موزع محدد في كل منطقة جغرافية.' },
+      { id: 30, lecture: 'م6', q: 'يشتري تجار الجملة بكميات كبيرة ويبيعون لتجار التجزئة، بينما يبيع تجار التجزئة للمستهلك النهائي.', a: true, exp: 'هذا هو الترتيب التقليدي لوسطاء قناة التوزيع غير المباشر.' },
+      { id: 31, lecture: 'م7', q: 'تهدف حملات الترويج إلى «الإقناع» عندما يكون المنتج جديداً كلياً، وإلى «الإعلام» في مرحلة النمو.', a: false, exp: 'الترتيب الصحيح: الإعلام للمنتج الجديد، الإقناع في مرحلة النمو والمنافسة، والتذكير للمنتج الناضج.' },
+      { id: 32, lecture: 'م7', q: 'الإعلان (Advertising) هو اتصال عام مدفوع الأجر ذو انتشار واسع عبر التلفزيون والصحف والإنترنت.', a: true, exp: 'ويختلف عن البيع الشخصي الذي يعتمد على اللقاء المباشر أو الهاتفي.' },
+      { id: 33, lecture: 'م7', q: 'تُضاف ثلاثة عناصر للمزيج التسويقي الممتد للخدمات (7Ps) وهي: الأشخاص، العمليات، والدليل المادي.', a: true, exp: 'العناصر المضافة هي: People, Process, Physical Evidence.' },
+      { id: 34, lecture: 'م7', q: 'في نموذج 4Cs، يقابل «المكان Place» عنصر «الاتصال التفاعلي Communication».', a: false, exp: 'المكان يقابله الراحة والسهولة (Convenience)، أما الترويج فيقابله الاتصال التفاعلي.' },
+      { id: 35, lecture: 'م7', q: 'تمر عملية الاتصال التسويقي بسبع مراحل تبدأ بالفكرة الترويجية وتنتهي بالتغذية الراجعة، وتتأثر بالتشويش.', a: true, exp: 'التشويش غالباً ينتج عن جهود المنافسين وتُغلق الحلقة بالتغذية الراجعة.' },
+      { id: 36, lecture: 'م8', q: 'يهدف التخطيط الاستراتيجي للتسويق إلى دعم القرارات بأساس منطقي بعيداً عن التخمين وتوجيه الموارد للأنشطة الأهم.', a: true, exp: 'عملية منظمة ومستمرة: التحليل، التحديد، الاختيار، التقييم.' },
+      { id: 37, lecture: 'م8', q: 'يمثل «الهدف التسويقي» التوجه العام (كيف سنصل؟)، بينما تمثل «الاستراتيجية» النتيجة القابلة للقياس.', a: false, exp: 'العكس: الهدف هو «ماذا نريد؟» (نتيجة قابلة للقياس مثل زيادة الحصة 10%)، والاستراتيجية هي «كيف سنصل؟».' },
+      { id: 38, lecture: 'م8', q: 'تشمل الموارد غير الملموسة في التحليل الداخلي العلامة التجارية والسمعة.', a: true, exp: 'بينما المالية والتكنولوجيا موارد ملموسة.' },
+      { id: 39, lecture: 'م8', q: 'تجمع مصفوفة SWOT بين القوة والضعف من البيئة الداخلية مع الفرص والتهديدات من البيئة الخارجية.', a: true, exp: 'Strength/Weakness داخلي، Opportunities/Threats خارجي.' },
+      { id: 40, lecture: 'م9', q: 'تتميز «الأبقار الحلوب» في مصفوفة بوسطن (BCG) بحصة سوقية مرتفعة ونمو منخفض، وتولد النقدية لتمويل باقي الوحدات.', a: true, exp: 'الأبقار الحلوب هي الممول النقدي الرئيسي لباقي الأنشطة.' },
+      { id: 41, lecture: 'م9', q: 'تُصنف «الكلاب» في مصفوفة BCG ضمن الأنشطة ذات الحصة السوقية المنخفضة ومعدل النمو المرتفع.', a: false, exp: 'الكلاب حصة منخفضة ونمو منخفض؛ أما الحصة المنخفضة مع النمو المرتفع فهي «علامات الاستفهام».' },
+      { id: 42, lecture: 'م9', q: 'تُعرف استراتيجية تقديم منتج جديد في سوق جديد تماماً في مصفوفة آنسوف (Ansoff) بالتنويع.', a: true, exp: 'اختراق (حالي+حالي)، توسيع (منتج حالي+سوق جديد)، تطوير سلعة (جديد+حالي)، تنويع (جديد+جديد).' },
+      { id: 43, lecture: 'م9', q: 'يعني التكامل الخلفي التوسع نحو منافذ البيع والموزعين، بينما يعني التكامل الأمامي التوسع نحو الموردين.', a: false, exp: 'العكس: التكامل الخلفي نحو الموردين، والأمامي نحو منافذ البيع والموزعين.' },
+      { id: 44, lecture: 'م9', q: 'في مصفوفة الصياغة والتنفيذ، الصياغة الجيدة مع التنفيذ السيء تُعد «إهداراً للورق».', a: true, exp: 'بينما الصياغة السيئة + تنفيذ جيد = «لعبة الحظ»، وجيد+جيد = «الربع الذهبي».' },
+      { id: 45, lecture: 'م11', q: 'يُعد التسويق الإلكتروني (E-Marketing) جزءاً ومحركاً أساسياً داخل المظلة الأشمل وهي التجارة الإلكترونية (E-Commerce).', a: true, exp: 'التجارة الإلكترونية هي المظلة الأشمل.' },
+      { id: 46, lecture: 'م11', q: 'حسب مصادر التأثير (O3)، تُعد إعلانات العلامة التجارية (Outer) هي الأقوى تأثيراً في قرار الشراء.', a: false, exp: 'مصدر «الآخرون» (Others) مثل الأصدقاء والتقييمات هو الأقوى تأثيراً.' },
+      { id: 47, lecture: 'م11', q: 'يبدأ نموذج كوتلر لرحلة العميل الرقمي (5As) بالوعي (Aware) وينتهي بالتأييد (Advocate).', a: true, exp: 'الترتيب: الوعي، الجاذبية، السؤال، الفعل، التأييد.' },
+      { id: 48, lecture: 'م11', q: 'تتيح بيئة التسويق الإلكتروني للعميل المعاينة المادية المباشرة للمنتج وتخلو تماماً من مخاطر الخصوصية.', a: false, exp: 'غياب المعاينة المادية ومخاطر الخصوصية وسرعة انتشار الشكاوى هي أبرز عيوب التسويق الإلكتروني.' },
+      { id: 49, lecture: 'م12', q: 'يقوم تحسين محركات البحث (SEO) برفع ترتيب الموقع مجاناً وطبيعياً عبر الزحف والفهرسة والترتيب.', a: true, exp: 'يعتمد على عوامل داخل الصفحة وخارجها وجودة المحتوى.' },
+      { id: 50, lecture: 'م12', q: 'يعتمد التسويق عبر محركات البحث (SEM) على الإعلانات المدفوعة بنموذج الدفع لكل نقرة (PPC).', a: true, exp: 'ويعطي نتائج فورية وقابلة للقياس واستهدافاً دقيقاً.' },
+      { id: 51, lecture: 'م12', q: 'يتطلب التسويق بالعمولة (Affiliate Marketing) امتلاك رأس مال ضخم وتصنيع المنتجات شخصياً.', a: false, exp: 'يقوم على الترويج لمنتجات الغير مقابل عمولة عن كل بيعة دون الحاجة لرأس مال.' },
+      { id: 52, lecture: 'م12', q: 'يُعد البحث المرئي بالصور والبحث الصوتي وروبوتات الدردشة من الاتجاهات الحديثة في التسويق الإلكتروني.', a: true, exp: 'إضافة لتطبيقات المراسلة والتسويق المخصص بالذكاء الاصطناعي والفيديو والبث المباشر.' },
+      { id: 53, lecture: 'م13', q: 'تنفذ الأتمتة التقليدية قواعد ثابتة (إذا حدث س نفذ ص)، بينما يتعلم الذكاء الاصطناعي باستمرار ويتنبأ ويوصي.', a: true, exp: 'هذا هو الفارق الجوهري بين الأتمتة الثابتة والذكاء الاصطناعي.' },
+      { id: 54, lecture: 'م13', q: 'تعتمد المعادلة الذهبية للذكاء المعزز على الاستبدال الكامل للمسوق البشري بالذكاء الاصطناعي.', a: false, exp: 'المعادلة هي «تكامل لا استبدال» بين سرعة الذكاء الاصطناعي وإبداع وتعاطف وحكم المسوق البشري.' },
+      { id: 55, lecture: 'م13', q: 'لا تحتاج مخرجات الذكاء التوليدي (نصوص وأفكار حملات) لأي مراجعة بشرية ويمكن نشرها فوراً.', a: false, exp: 'ضرورة المراجعة البشرية لمخرجات الذكاء التوليدي شرط أساسي، وتحويل الحالات المعقدة في روبوتات الدردشة للبشر.' },
+      { id: 56, lecture: 'م13', q: 'يدعم الذكاء الاصطناعي عنصر التوزيع عبر توقع الطلب الجغرافي، وعنصر السعر عبر التسعير الديناميكي.', a: true, exp: 'ويدعم المنتج باكتشاف احتياجات غير ملباة، والترويج باستهداف وتخصيص الرسائل.' },
+      { id: 57, lecture: 'م14', q: 'تركز شركة SmartTech الناشئة في التطبيق العملي على بيع أجهزة الحاسب المحمول لطلاب الجامعات.', a: true, exp: 'مع استهداف الباحثين عن توازن بين السعر والأداء والبطارية والضمان.' },
+      { id: 58, lecture: 'م14', q: 'تمثلت نقطة القوة (S) في تحليل SWOT لشركة SmartTech في الميزانية الضخمة والانتشار الواسع.', a: false, exp: 'الميزانية والانتشار المحدود نقطة ضعف (W)، أما القوة فهي خدمة ما بعد البيع والضمان.' },
+      { id: 59, lecture: 'م14', q: 'تهدف SmartTech ضمن أهدافها الذكية (SMART) إلى زيادة المبيعات 15% خلال عام وزيادة العملاء الجدد 20%.', a: true, exp: 'بالإضافة إلى رفع التفاعل الرقمي بنسبة 25% خلال 6 أشهر.' },
+      { id: 60, lecture: 'م14', q: 'تشمل مؤشرات الأداء (KPIs) لشركة SmartTech تكلفة اكتساب العميل (CAC)، ومعدل التحويل، ومعدل الاحتفاظ بالعملاء.', a: true, exp: 'مع مقارنة المبيعات الفعلية بالمستهدف (15%).' }
+    ];
+
+    const MCQ_QUESTIONS = [
+      { id: 1, lecture: 'م1', q: 'الجهة التي عرّفت التسويق بأنه «مجموعة الأنشطة والعمليات للتواصل وتوزيع وتبادل وتوفير ما يخدم العملاء والمجتمع» هي:', opts: ['جمعية التسويق الأمريكية (AMA)', 'المعهد القانوني للتسويق (CIM)', 'فيليب كوتلر', 'جامعة هارفارد'], correctIndex: 0, exp: 'هذا هو تعريف جمعية التسويق الأمريكية (AMA) الوارد في المحاضرة الأولى.' },
+      { id: 2, lecture: 'م1', q: 'تقييم العميل للمنافع الإجمالية مقارنة بالتكاليف والتضحيات (سعر، وقت، جهد) يُعرف بـ:', opts: ['الحاجات الإنسانية', 'قيمة العميل (Customer Value)', 'الطلبات الفعالة', 'الترويج المباشر'], correctIndex: 1, exp: 'قيمة العميل هي الموازنة بين المنافع الإجمالية والتضحيات المدفوعة.' },
+      { id: 3, lecture: 'م1', q: 'أي مما يلي يُعد مثالاً على «الطلبات» (Demands)؟', opts: ['الشعور بالعطش فقط', 'تمني امتلاك سيارة فاخرة دون مال', 'رغبة في شراء لابتوب مع قدرة مالية واستعداد فعلي للشراء', 'إعلان تلفزيوني جديد'], correctIndex: 2, exp: 'الطلب = الرغبة + القدرة الشرائية + الاستعداد الفعلي للشراء.' },
+      { id: 4, lecture: 'م2', q: 'المرحلة التي تفترض أن «العميل لن يشتري إلا بالإقناع» وتركز على الإعلان المكثف هي مفهوم:', opts: ['الإنتاج', 'المنتج', 'البيع (Selling)', 'التسويق المجتمعي'], correctIndex: 2, exp: 'مفهوم البيع يبدأ بالمنتج ويركز على الإعلان المكثف لبيع ما تم صنعه.' },
+      { id: 5, lecture: 'م2', q: 'أبرز تطبيقات مفهوم التسويق المجتمعي (Societal) هو:', opts: ['التسويق الأخضر (Green Marketing)', 'قصر النظر التسويقي', 'الإنتاج الضخم فقط', 'التسعير الكسري'], correctIndex: 0, exp: 'التسويق الأخضر يعكس التوازن بين الربح ورغبات المستهلك ومصلحة المجتمع والبيئة.' },
+      { id: 6, lecture: 'م2', q: 'الانتقال من التحليل إلى التنبؤ والأتمتة مثل التخصيص الفوري وتحليل المشاعر يميز:', opts: ['التسويق بالعمولة', 'التسويق المدعوم بالذكاء الاصطناعي', 'مفهوم الإنتاج', 'البيع الشخصي'], correctIndex: 1, exp: 'هذه أبرز قدرات التسويق المدعوم بالذكاء الاصطناعي في العصر الحديث.' },
+      { id: 7, lecture: 'م3', q: 'أي مما يلي لا يُعد من عناصر البيئة الداخلية (5M\'s)؟', opts: ['القوى البشرية', 'الآلات والمعدات', 'الوقت (Minutes)', 'المنافسون'], correctIndex: 3, exp: 'المنافسون من عناصر البيئة الخارجية الجزئية (Micro).' },
+      { id: 8, lecture: 'م3', q: 'تغير المناخ، التلوث، وندرة المواد الخام تنتمي في تحليل (PESTELE) إلى العامل:', opts: ['الاجتماعي (S)', 'البيئي (E)', 'التكنولوجي (T)', 'القانوني (L)'], correctIndex: 1, exp: 'العامل البيئي (Environmental) يركز على المناخ والتلوث وندرة الموارد.' },
+      { id: 9, lecture: 'م3', q: 'يمثل الموزعون ووسطاء التسويق والجمهور العام والموردون عناصر:', opts: ['البيئة الداخلية', 'البيئة الخارجية الخاصة/الجزئية (Micro)', 'البيئة الكلية فقط', 'المزيج الترويجي'], correctIndex: 1, exp: 'هي عوامل قريبة من الشركة وتؤثر عليها مباشرة (Micro Environment).' },
+      { id: 10, lecture: 'م4', q: 'في مثال المطعم، تُعد «القرعة للفوز بوجبات مجانية أو رحلات» ضمن المستوى:', opts: ['الأساسي (Core)', 'الملموس (Tangible)', 'المعزز (Augmented)', 'الموعود (Promised)'], correctIndex: 3, exp: 'المستوى الموعود يمثل النتيجة المحتملة مستقبلاً مثل المسابقات والجوائز.' },
+      { id: 11, lecture: 'م4', q: 'المرحلة التي تشهد دراسات جدوى وتكاليف عالية جداً دون أي مبيعات أو أرباح في دورة حياة المنتج هي:', opts: ['التطوير قبل التقديم', 'التقديم', 'النمو', 'النضج والتشبع'], correctIndex: 0, exp: 'مرحلة التطوير قبل التقديم تخلو تماماً من المبيعات والأرباح.' },
+      { id: 12, lecture: 'م4', q: 'نسبة فئة «المغامرون» (Innovators) ضمن فئات تبني المنتج الجديد هي:', opts: ['2.5%', '13.5%', '16%', '34%'], correctIndex: 0, exp: 'المغامرون 2.5%، أوائل المشترين 13.5%، الغالبية المتقدمة 34%، المتأخرة 34%، المتقاعسون 16%.' },
+      { id: 13, lecture: 'م5', q: 'استراتيجية التسعير التي تبدأ بأعلى سعر ممكن ثم تخفضه تدريجياً (وتناسب التكنولوجيا والألعاب) هي:', opts: ['الاختراق (Penetration)', 'القشط (Skimming)', 'بالتكلفة (Cost-Plus)', 'النفسي'], correctIndex: 1, exp: 'استراتيجية القشط السعري تناسب المنتجات التقنية الجديدة.' },
+      { id: 14, lecture: 'م5', q: 'أي من الاستراتيجيات التالية يضيف نسبة ربح مستهدفة فوق تكلفة التصنيع؟', opts: ['الديناميكي', 'المرتفع (Premium)', 'بالتكلفة (Cost-Plus)', 'التنافسي'], correctIndex: 2, exp: 'التسعير بالتكلفة = تكلفة التصنيع + نسبة ربح مستهدفة.' },
+      { id: 15, lecture: 'م5', q: 'كيف يمكن تجنب خطأ «إهمال تجزئة العملاء» في التسعير؟', opts: ['رفع السعر على الجميع', 'تقديم عروض أسعار تناسب كل شريحة', 'خفض السعر تحت التكلفة', 'تقليد المنافس دون دراسة'], correctIndex: 1, exp: 'يجب تجنب فرض سعر واحد على شرائح مختلفة وتخصيص العروض.' },
+      { id: 16, lecture: 'م6', q: 'المنفعة التي تتحقق من خلال نقل ملكية المنتج إلى المشتري هي المنفعة:', opts: ['الزمانية', 'المكانية', 'الحيازية', 'الشكلية'], correctIndex: 2, exp: 'المنفعة الحيازية تعني نقل ملكية السلعة للمشتري.' },
+      { id: 17, lecture: 'م6', q: 'أي من الوسطاء يرتبط غالباً بعلاقة حصرية مع المصنع؟', opts: ['الوكلاء', 'تجار التجزئة', 'الموزعون', 'المسوق بالعمولة'], correctIndex: 2, exp: 'الموزعون يرتبطون غالباً بعلاقة حصرية مع المصنع.' },
+      { id: 18, lecture: 'م6', q: 'اختيار عدد محدد من المواقع أو الفروع بعناية للسيطرة وتوجيه الموارد للقنوات الأكثر قيمة يُسمى:', opts: ['التوزيع الشامل', 'التوزيع الانتقائي', 'التوزيع الحصري', 'التوزيع المباشر'], correctIndex: 1, exp: 'التوزيع الانتقائي يوازن بين الانتشار والسيطرة على القنوات.' },
+      { id: 19, lecture: 'م7', q: 'الهدف الترويجي المناسب عندما يكون المنتج في مرحلة «النضج» هو:', opts: ['الإعلام', 'الإقناع', 'التذكير', 'الإلغاء'], correctIndex: 2, exp: 'في مرحلة النضج نهدف لتذكير العملاء بالمنتج واستمرار حضوره.' },
+      { id: 20, lecture: 'م7', q: 'الخصومات، العينات، الكوبونات، والمسابقات هي أدوات:', opts: ['العلاقات العامة', 'الإعلان', 'تنشيط المبيعات (Sales Promotion)', 'التسويق المباشر'], correctIndex: 2, exp: 'تنشيط المبيعات يقدم محفزات سريعة لدفع العميل للشراء الفوري.' },
+      { id: 21, lecture: 'م7', q: 'في نموذج (4Cs) بمنظور العميل، يقابل «السعر Price» عنصر:', opts: ['حلول العميل', 'تكلفة العميل الكلية (Customer Cost)', 'الراحة والسهولة', 'الاتصال التفاعلي'], correctIndex: 1, exp: 'المنتج=حلول العميل، السعر=تكلفة العميل، المكان=الراحة، الترويج=الاتصال.' },
+      { id: 22, lecture: 'م8', q: 'السؤال الذي تجيب عنه «الاستراتيجية» في التخطيط التسويقي هو:', opts: ['ماذا نريد؟', 'كيف سنصل؟', 'ما الإجراءات اليومية؟', 'كم عدد الموظفين؟'], correctIndex: 1, exp: 'الهدف=ماذا نريد؟، الاستراتيجية=كيف سنصل؟، التنفيذ=ما الإجراءات العملية؟' },
+      { id: 23, lecture: 'م8', q: 'تحديد المنافسين المباشرين وغير المباشرين وتقييم نقاط قوتهم وضعفهم وثغراتهم يُعد من:', opts: ['تحليل البيئة الكلية', 'تحليل المنافسة', 'التحليل الداخلي', 'تحديد الميزانية'], correctIndex: 1, exp: 'هو الأداة الثالثة من أدوات التحليل الاستراتيجي الخمس.' },
+      { id: 24, lecture: 'م8', q: 'أي مما يلي يُصنف كمورد «غير ملموس» في التحليل الداخلي؟', opts: ['الموارد المالية', 'الأجهزة والتكنولوجيا', 'العلامة التجارية والسمعة', 'المخازن'], correctIndex: 2, exp: 'المالية والتكنولوجيا موارد ملموسة، بينما السمعة والعلامة التجارية غير ملموسة.' },
+      { id: 25, lecture: 'م9', q: 'الوحدات ذات الحصة السوقية المرتفعة ومعدل النمو المرتفع (تستهلك استثمارات) في مصفوفة بوسطن (BCG) هي:', opts: ['النجوم', 'الأبقار الحلوب', 'علامات الاستفهام', 'الكلاب'], correctIndex: 0, exp: 'النجوم تمتاز بحصة عالية ونمو عالٍ وتستهلك استثمارات.' },
+      { id: 26, lecture: 'م9', q: 'في مصفوفة جنرال إلكتريك (GE - إشارة المرور)، المنطقة الحمراء تعني:', opts: ['استثمار ونمو', 'انتقائية ومحافظة', 'حصاد أو تخارج', 'اندماج أفقي'], correctIndex: 2, exp: 'الخضراء=استثمار ونمو، الصفراء=انتقائية ومحافظة، الحمراء=حصاد أو تخارج.' },
+      { id: 27, lecture: 'م9', q: 'الاستراتيجية التي تركز على السيطرة على قطاع ضيق ومحدد ضمن استراتيجيات بورتر (Porter) هي:', opts: ['قيادة التكلفة', 'التمييز', 'التركيز', 'التنويع'], correctIndex: 2, exp: 'التركيز يستهدف قطاعاً ضيقاً ومحدداً في السوق.' },
+      { id: 28, lecture: 'م11', q: 'الترتيب الصحيح لمراحل رحلة العميل الرقمي عند كوتلر (5As) هو:', opts: ['الوعي - السؤال - الجاذبية - التأييد - الفعل', 'الوعي - الجاذبية - السؤال - الفعل - التأييد', 'الجاذبية - الوعي - الفعل - السؤال - التأييد', 'الفعل - الوعي - التأييد - السؤال - الجاذبية'], correctIndex: 1, exp: 'Aware → Appeal → Ask → Act → Advocate.' },
+      { id: 29, lecture: 'م11', q: 'الأعمدة الأربعة للتسويق الإلكتروني هي:', opts: ['المنتج والسعر والمكان والترويج', 'البيانات والخطط والبنية التحتية والمهارات الرقمية', 'القوة والضعف والفرص والتهديدات', 'الخصوصية والسرعة والتكلفة والجودة'], correctIndex: 1, exp: 'الأعمدة الأربعة الأساسية للنجاح في التسويق الإلكتروني.' },
+      { id: 30, lecture: 'م11', q: 'مصدر التأثير الناتج عن التجربة الشخصية للعميل في نموذج (O3) هو:', opts: ['الذاتي (Own)', 'الآخرون (Others)', 'الخارجي (Outer)', 'الرقمي (Online)'], correctIndex: 0, exp: 'Own = التجربة الشخصية، Others = الأصدقاء والتقييمات (الأقوى)، Outer = إعلانات العلامة.' },
+      { id: 31, lecture: 'م12', q: 'يمر تحسين محركات البحث (SEO) بثلاث مراحل رئيسية هي:', opts: ['التصميم والنشر والحذف', 'الزحف والفهرسة والترتيب', 'الدفع والنقر والتسعير', 'التغليف والتخزين والنقل'], correctIndex: 1, exp: 'Crawling (الزحف) → Indexing (الفهرسة) → Ranking (الترتيب).' },
+      { id: 32, lecture: 'م12', q: 'تحفيز العملاء على نشر الرسالة التسويقية بسرعة عبر محتوى بسيط ومبدع يُسمى:', opts: ['التسويق بالبريد الإلكتروني', 'التسويق بالعمولة', 'التسويق الفيروسي (Viral Marketing)', 'التسويق بالمؤثرين'], correctIndex: 2, exp: 'التسويق الفيروسي ينتشر بسرعة كالفيروس بين العملاء.' },
+      { id: 33, lecture: 'م13', q: 'الخطوة الأولى في توظيف الذكاء الاصطناعي في التسويق (5 خطوات) هي:', opts: ['دعم القرار', 'استخراج التنبؤات', 'جمع البيانات', 'قياس النتائج والتحسين'], correctIndex: 2, exp: 'الخطوات: جمع البيانات ← تحليلها ← استخراج التنبؤات ← دعم القرار ← قياس النتائج والتحسين.' },
+      { id: 34, lecture: 'م13', q: 'استخدام الذكاء الاصطناعي لإنشاء «نصوص وأفكار حملات» مع ضرورة المراجعة البشرية يندرج تحت:', opts: ['التخصيص الذكي', 'التحليلات التنبؤية', 'الذكاء التوليدي', 'روبوتات الدردشة'], correctIndex: 2, exp: 'الذكاء التوليدي ينتج النصوص والأفكار مع ضرورة المراجعة البشرية.' },
+      { id: 35, lecture: 'م14', q: 'يمثل «شدة المنافسة السعرية» لشركة SmartTech ضمن تحليل SWOT:', opts: ['نقطة قوة (S)', 'نقطة ضعف (W)', 'فرصة (O)', 'تهديداً (T)'], correctIndex: 3, exp: 'المنافسة السعرية الشديدة عامل خارجي سلبي (تهديد).' },
+      { id: 36, lecture: 'م14', q: 'يتكون التطبيق العملي للخطة التسويقية لشركة SmartTech من:', opts: ['5 خطوات', '8 خطوات', '10 خطوات', '12 خطوة متكاملة'], correctIndex: 3, exp: 'تبدأ بتحديد المنظمة والمنتج وتنتهي بالقياس ومؤشرات الأداء (KPIs).' }
+    ];
+
+    const ESSAY_QUESTIONS = [
+      { id: 1, lecture: 'م1', q: 'فرّق بين الحاجات (Needs) والرغبات (Wants) والطلبات (Demands) مع ذكر مثال لكل منها.', modelAnswerLines: ['الحاجات (Needs): الاحتياجات الإنسانية الأساسية (طعام، شراب، ملبس، مسكن) أو غير الأساسية (ترفيه، راحة). مثال: الشعور بالجوع.', 'الرغبات (Wants): الوسائل التي يتم عن طريقها إشباع الحاجات. مثال: الرغبة في تناول السمك أو اللحم.', 'الطلبات (Demands): ناتج الرغبة مضافاً إليها القدرة الشرائية والاستعداد الفعلي للشراء (أحدهما وحده لا يكفي).'] },
+      { id: 2, lecture: 'م1', q: 'اذكر أهمية التسويق للأطراف الثلاثة (المؤسسات، المستهلكين، المجتمع) وأهداف التسويق الخمسة.', modelAnswerLines: ['للمؤسسات والشركات: زيادة المبيعات والأرباح، بناء العلامة التجارية، فهم العملاء، تحديد الجمهور المستهدف، وتحقيق التنافسية.', 'للمستهلكين: تلبية الاحتياجات، توفير المعرفة لاتخاذ قرارات مستنيرة، تحسين الجودة بأسعار مناسبة، تقديم الخيارات والتنوع، وتحقيق الرضا.', 'للمجتمع: تحسين مستوى المعيشة، تعزيز النمو الاقتصادي، توفير فرص العمل، تعزيز الابتكار، التوعية بالبيئة، وتحقيق التوازن بين العرض والطلب.', 'أهداف التسويق الخمسة: زيادة المبيعات والأرباح - بناء الوعي بالعلامة التجارية - تحقيق رضا وولاء العملاء - تحقيق التميز التنافسي - التكيف مع تغيرات السوق.'] },
+      { id: 3, lecture: 'م2', q: 'قارن بين مراحل تطور مفهوم التسويق الخمس من حيث الفرضية الأساسية وأوجه القصور.', modelAnswerLines: ['1. الإنتاج (Production): العميل يفضل المتوفر والرخيص / التركيز على الإنتاج الضخم وخفض التكاليف. القصور: يهمل الجودة ويفترض أن «كل ما ينتج يُباع».', '2. المنتج (Product): العميل يفضل الجودة والأداء الأعلى. القصور: يؤدي لقصر النظر التسويقي وتجاهل حاجة العميل.', '3. البيع (Selling): العميل لن يشتري إلا بالإقناع والإعلان المكثف. القصور: يبدأ بالمنتج لا بالسوق.', '4. التسويق (Marketing): نظرة من الخارج للداخل (العميل أولاً) وفهم احتياجات السوق وتقديم قيمة أفضل من المنافسين.', '5. التسويق المجتمعي (Societal): التوازن بين أرباح الشركة + رغبات المستهلك + مصلحة المجتمع والبيئة (أبرز تطبيقاته: التسويق الأخضر).'] },
+      { id: 4, lecture: 'م2', q: 'عدد الوظائف العملية للتسويق الثماني (8 وظائف).', modelAnswerLines: ['1. التحليل البيئي وأبحاث التسويق (جمع البيانات).', '2. دراسة وتحليل سلوك المستهلك وعمليات الشراء.', '3. مراقبة وتخطيط وتطوير المنتجات والعلامات التجارية والتغليف.', '4. التسعير وتحديد نطاقات الأسعار وشروط الشراء.', '5. تخطيط التوزيع والتخزين والنقل وتجارة الجملة والتجزئة.', '6. تخطيط الترويج (إعلان، علاقات عامة، بيع شخصي، ترويج مبيعات، دعاية).', '7. إدارة التسويق (تخطيط وتنفيذ ومراقبة البرنامج وتقييم المخاطر).', '8. المسؤولية الاجتماعية (تقديم سلع وخدمات آمنة وأخلاقية).'] },
+      { id: 5, lecture: 'م3', q: 'وضّح مكونات البيئة الداخلية (5M\'s)، والبيئة الخارجية الجزئية (Micro)، والكلية (PESTELE).', modelAnswerLines: ['البيئة الداخلية (5M\'s - قابلة للسيطرة): القوى البشرية (Manpower)، المال (Money)، الآلات والمعدات (Machinery)، المواد والمنتجات (Materials)، الوقت (Minutes).', 'البيئة الخارجية الجزئية (Micro): الموردون، العملاء، الموزعون ووسطاء التسويق، المنافسون، والجمهور العام.', 'البيئة الخارجية الكلية (PESTELE): سياسية (P)، اقتصادية (E)، اجتماعية وثقافية (S)، تكنولوجية (T)، بيئية (E)، قانونية (L)، أخلاقية (E).'] },
+      { id: 6, lecture: 'م4', q: 'اشرح مستويات المنتج الأربعة مطبقاً على مثال المطعم.', modelAnswerLines: ['الأساسي (Core): الفائدة الأساسية التي تلبي الحاجة (وجبة طعام لإشباع الجوع).', 'الملموس (Tangible): الجودة والتصميم والتغليف والعلامة التجارية (تنوع المأكولات وجودتها واسم المطعم).', 'المعزز (Augmented): الخدمات الإضافية كالتوصيل والضمان وإذاعة المباريات أو حفلات أثناء العشاء.', 'الموعود (Promised): النتيجة المحتملة مستقبلاً (قرعة للفوز بوجبات مجانية أو رحلات).'] },
+      { id: 7, lecture: 'م4', q: 'تتبع مراحل دورة حياة المنتج (PLC) الخمس موضحاً خصائص كل مرحلة.', modelAnswerLines: ['1. التطوير قبل التقديم: دراسات جدوى وتكاليف عالية جداً دون أي مبيعات أو أرباح.', '2. التقديم: منتج غير معروف، مبيعات طفيفة، إعلان كثيف، غالباً لا توجد أرباح لارتفاع تكاليف الإطلاق.', '3. النمو: نمو عالٍ في المبيعات، دخول منافسين جدد، زيادة الوعي وقد تنخفض الأسعار.', '4. النضج والتشبع: أطول المراحل، ينخفض معدل النمو وتستقر المبيعات؛ يتم التركيز على تحسين الجودة وإقناع غير المستخدمين.', '5. الاضمحلال (التدهور): تراجع المبيعات والأرباح بسبب التكنولوجيا أو تغير الأذواق، ويتم تقليص النفقات أو إيقاف الإنتاج.'] },
+      { id: 8, lecture: 'م4', q: 'اذكر مراحل تطوير منتج جديد (6 خطوات) وفئات تبني المنتج الجديد بنسبها المئوية.', modelAnswerLines: ['مراحل تطوير منتج جديد (6 خطوات): 1- توليد الأفكار، 2- تصفية الأفكار، 3- تطوير مفهوم المنتج، 4- التحليل التجاري، 5- التطوير الفعلي (نموذج أولي Prototype)، 6- وضع الاستراتيجية التسويقية.', 'فئات تبني المنتج الجديد: المغامرون (2.5%) - أوائل المشترين (13.5% والأكثر تأثيراً) - الغالبية المتقدمة (34%) - الغالبية المتأخرة (34%) - المتقاعسون (16%).'] },
+      { id: 9, lecture: 'م5', q: 'اذكر مراحل تحديد السعر الخمس، وفرّق بين استراتيجيات التسعير السبع الشائعة.', modelAnswerLines: ['مراحل تحديد السعر الخمس: اختيار أهداف التسعير - تحديد مستوى الطلب - تحديد التكلفة وعلاقتها بالربح - تحليل أسعار المنافسين - اختيار استراتيجية التسعير.', 'الاستراتيجيات السبع: التنافسي (أقل قليلاً من المنافسين)، الديناميكي (متغير حسب الطلب بالخوارزميات كالفنادق)، بالتكلفة (Cost-Plus = تكلفة + هامش ربح)، القشط (أعلى سعر ثم خفض تدريجي)، الاختراق (سعر منخفض مؤقتاً لكسب حصة)، المرتفع/Premium (جودة وحصرية)، النفسي (التسعير الكسري مثل 19.99).'] },
+      { id: 10, lecture: 'م5', q: 'ما أخطاء التسعير الأربعة الشائعة وكيف يمكن تجنب كل خطأ؟', modelAnswerLines: ['1. تسعير منخفض جداً (33% من الأخطاء): يؤدي لخسارة رأس المال وشك العملاء في الجودة؛ يُتجنب بتحليل كامل التكاليف.', '2. تسعير مرتفع جداً: يؤدي لهروب العملاء للمنافسين؛ يُتجنب بدراسة القيمة المدركة واختبار السعر أولاً.', '3. إهمال تجزئة العملاء: فرض سعر واحد على شرائح مختلفة؛ يُتجنب بتقديم عروض أسعار تناسب كل شريحة.', '4. تغيير السعر دون دراسة المنافسين: يشعل حرب أسعار يخسر فيها الجميع؛ يُتجنب بتحليل مرونة الطلب والتركيز على التمييز.'] },
+      { id: 11, lecture: 'م6', q: 'قارن بين قنوات التوزيع المباشر وغير المباشر (مع ذكر الوسطاء الأربعة)، واذكر استراتيجيات التوزيع الثلاث.', modelAnswerLines: ['التوزيع المباشر: دون وسطاء، يمنح تحكماً كاملاً وتواصلاً مباشراً عبر متاجر الشركة والمعارض والمندوبين والإنترنت.', 'التوزيع غير المباشر: عبر 4 وسطاء وهم: الوكلاء (عمولة دون تملك)، تجار الجملة (كميات كبيرة)، الموزعون (علاقة حصرية غالباً)، تجار التجزئة (بيع للمستهلك النهائي).', 'استراتيجيات التوزيع الثلاث: الشامل/المتكامل (في معظم المنافذ)، الانتقائي (عدد محدد بعناية)، الحصري (وكيل أو موزع واحد بكل منطقة).'] },
+      { id: 12, lecture: 'م7', q: 'اذكر أدوات المزيج الترويجي الست، ووضّح امتداد المزيج التسويقي إلى (7Ps) ومقابلة (4Ps) مع (4Cs).', modelAnswerLines: ['أدوات المزيج الترويجي الست: الإعلان - البيع الشخصي - العلاقات العامة - تنشيط المبيعات - التسويق المباشر - التسويق الرقمي.', 'عناصر الخدمات المضافة (7Ps): الأشخاص (People)، العمليات (Process)، الدليل المادي (Physical Evidence).', 'مقارنة 4Ps مع 4Cs: المنتج = حلول العميل (Customer Solution)، السعر = تكلفة العميل الكلية (Customer Cost)، المكان = الراحة والسهولة (Convenience)، الترويج = الاتصال التفاعلي (Communication).'] },
+      { id: 13, lecture: 'م8', q: 'فرّق بين الهدف التسويقي والاستراتيجية والتنفيذ مع ذكر مثال لكل منها.', modelAnswerLines: ['الهدف التسويقي (ماذا نريد؟): نتيجة قابلة للقياس، مثل: زيادة الحصة السوقية بنسبة 10%.', 'الاستراتيجية (كيف سنصل؟): التوجه العام، مثل: استهداف شرائح جديدة بخدمات ممتازة وسعر تنافسي.', 'التنفيذ (ما الإجراءات العملية؟): تحويل الاستراتيجية إلى برامج وحملات إعلانية وترويجية يومية.'] },
+      { id: 14, lecture: 'م9', q: 'اذكر خطوات صياغة الاستراتيجية الخمس، واشرح مصفوفة بوسطن (BCG) ومصفوفة آنسوف (Ansoff) ومصفوفة الصياغة والتنفيذ.', modelAnswerLines: ['خطوات الصياغة الخمس: 1- صياغة الرسالة (Mission)، 2- تفعيل SWOT كأداة تقاطع، 3- تحديد الأهداف الفعالة، 4- صياغة وتقييم البدائل (4 فلاتر: الموارد، السوق، المنافسة، الجدوى)، 5- التطبيق والتنفيذ.', 'مصفوفة BCG: النجوم (حصة ونمو مرتفعان)، علامات الاستفهام (حصة منخفضة ونمو مرتفع)، الأبقار الحلوب (حصة مرتفعة ونمو منخفض، تولد النقدية)، الكلاب (حصة ونمو منخفضان).', 'مصفوفة آنسوف: اختراق السوق (حالي+حالي)، توسيع السوق (منتج حالي+سوق جديد)، تطوير السلعة (جديد+حالي)، التنويع (جديد+جديد).', 'مصفوفة الصياغة والتنفيذ: جيد+جيد = الربع الذهبي، صياغة جيدة+تنفيذ سيء = إهدار للورق، صياغة سيئة+تنفيذ جيد = لعبة الحظ، سيء+سيء = فشل مؤكد.'] },
+      { id: 15, lecture: 'م11', q: 'اشرح نموذج كوتلر لرحلة العميل الرقمي (5As) ومصادر التأثير (O3)، وقارن بين الأتمتة التقليدية والذكاء الاصطناعي ووضّح معنى «الذكاء المعزز».', modelAnswerLines: ['رحلة العميل (5As): الوعي (Aware) ← الجاذبية (Appeal) ← السؤال (Ask) ← الفعل (Act) ← التأييد (Advocate).', 'مصادر التأثير (O3): الذاتي (Own - التجربة الشخصية)، الآخرون (Others - الأصدقاء والتقييمات وهي الأقوى تأثيراً)، الخارجي (Outer - إعلانات العلامة).', 'الأتمتة التقليدية مقابل الذكاء الاصطناعي: الأتمتة تنفذ قواعد ثابتة (إذا حدث س نفذ ص)، بينما الذكاء الاصطناعي يتعلم باستمرار ويتنبأ ويوصي.', 'الذكاء المعزز (المعادلة الذهبية): تكامل لا استبدال بين سرعة الذكاء الاصطناعي في معالجة البيانات وبين التفكير الاستراتيجي والإبداع والتعاطف والحكم الأخلاقي للمسوق البشري.'] },
+      { id: 16, lecture: 'م14', q: 'لخص خطة شركة SmartTech التسويقية من حيث: SWOT، الأهداف SMART، المزيج التسويقي 4Ps، ومؤشرات الأداء KPIs.', modelAnswerLines: ['تحليل SWOT: القوة (خدمة ما بعد البيع والضمان)، الضعف (ميزانية وانتشار محدود)، الفرص (نمو الطلب التعليمي الرقمي)، التهديدات (شدة المنافسة السعرية).', 'الأهداف SMART: زيادة المبيعات 15% خلال عام، زيادة العملاء الجدد 20%، ورفع التفاعل الرقمي 25% خلال 6 أشهر.', 'المزيج التسويقي (4Ps): نماذج أكاديمية بضمان واضح (منتج)، أسعار تنافسية وعروض دفع ميسرة (سعر)، متجر فعلي وموقع إلكتروني (مكان)، إعلانات رقمية ومحتوى تعليمي وتعاون طلابي (ترويج).', 'مؤشرات الأداء (KPIs): مقارنة المبيعات الفعلية بالمستهدف (15%)، تكلفة اكتساب العميل (CAC)، معدل التحويل، ومعدل الاحتفاظ بالعملاء.'] }
+    ];
+
+    const PRAISE_LIST = ['تمام كده!', 'شاطر!', 'ممتاز!', 'الله ينور!', 'بطل!', 'عاش يا نجم!', 'يا جامد!', 'وحش التسويق!'];
+
+    // =========================================================================
+    // 2. STREAK MILESTONES (Every 5 consecutive correct + 3 consecutive wrong)
+    // =========================================================================
+    const STREAK_MILESTONES = {
+      5: {
+        rays: ['#FB923C', '#FDE047'], tag: '!WARM UP', tagBg: '#FDE047', pillBg: '#EA580C',
+        title: 'إيه البداية الجامدة دي!', titleColor: '#C2410C',
+        sub: 'المذاكرة بدأت تجيب نتيجة.. كوتلر نفسه لو شافك هيقف يسقفلك!',
+        btn: 'كمّل يا وحش!', btnBg: '#14532D',
+        svg: `<svg width="110" height="100" viewBox="0 0 110 100"><circle cx="55" cy="52" r="36" fill="#FDE047" stroke="#111827" stroke-width="4"/><rect x="26" y="38" width="26" height="16" rx="5" fill="#111827"/><rect x="58" y="38" width="26" height="16" rx="5" fill="#111827"/><line x1="52" y1="45" x2="58" y2="45" stroke="#111827" stroke-width="4"/><path d="M38 66 Q55 80 72 66" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round"/><path d="M84 18 Q92 8 98 20 Q92 32 82 26 Z" fill="#F97316" stroke="#111827" stroke-width="2.5"/></svg>`
+      },
+      10: {
+        rays: ['#EF4444', '#F59E0B'], tag: '!ON FIRE', tagBg: '#FB923C', pillBg: '#B91C1C',
+        title: 'إنت مولّع يا زميل!', titleColor: '#B91C1C',
+        sub: '10 ورا بعض من غير ولا غلطة! ده إنت عامل حملة ترويجية لدماغك!',
+        btn: 'الحملات شغالة!', btnBg: '#14532D',
+        svg: `<svg width="110" height="105" viewBox="0 0 110 105"><path d="M55 6 C72 28 92 38 92 64 C92 86 76 98 55 98 C34 98 18 86 18 64 C18 38 38 28 55 6Z" fill="#F97316" stroke="#111827" stroke-width="4"/><circle cx="55" cy="64" r="24" fill="#FDE047" stroke="#111827" stroke-width="3.5"/><circle cx="46" cy="58" r="3.5" fill="#111827"/><circle cx="64" cy="58" r="3.5" fill="#111827"/><path d="M44 70 Q55 82 66 70" fill="#B91C1C" stroke="#111827" stroke-width="3"/></svg>`
+      },
+      15: {
+        rays: ['#EA580C', '#B45309'], tag: '!BEAST', tagBg: '#F97316', pillBg: '#EA580C',
+        title: 'دححححححيح الدفعة', titleColor: '#C2410C',
+        sub: 'عضلاتك المعرفية نورت اللجنة كلها! إنت بتذاكر من ورانا ولا إيه؟',
+        btn: 'الامتحان في الجيب!', btnBg: '#14532D',
+        svg: `<svg width="140" height="100" viewBox="0 0 140 100"><path d="M22 68 Q12 42 28 32 Q36 30 38 44 L44 58" fill="#FDE047" stroke="#111827" stroke-width="4" stroke-linejoin="round"/><path d="M118 68 Q128 42 112 32 Q104 30 102 44 L96 58" fill="#FDE047" stroke="#111827" stroke-width="4" stroke-linejoin="round"/><circle cx="70" cy="52" r="30" fill="#FDE047" stroke="#111827" stroke-width="4"/><rect x="44" y="26" width="52" height="12" rx="4" fill="#1E293B" stroke="#111827" stroke-width="2.5"/><text x="70" y="35" text-anchor="middle" fill="#FDE047" font-size="8" font-weight="900">A+ BEAST</text><circle cx="58" cy="50" r="3.5" fill="#111827"/><circle cx="82" cy="50" r="3.5" fill="#111827"/><path d="M52 60 Q70 76 88 60 Z" fill="#FFFFFF" stroke="#111827" stroke-width="3"/></svg>`
+      },
+      20: {
+        rays: ['#1E3A8A', '#FDE047'], tag: '!?WAIT WHAT', tagBg: '#FDE047', pillBg: '#14532D',
+        title: 'هبد ده ولا حظ يا ملك', titleColor: '#14532D',
+        sub: 'لو ده هبد فإنت محتاج تتبروز في متحف الاحتمالات، ولو مذاكرة فإنت أسطورة!',
+        btn: 'مذاكرة طبعًا!', btnBg: '#14532D',
+        svg: `<svg width="120" height="100" viewBox="0 0 120 100"><circle cx="60" cy="54" r="34" fill="#FDE047" stroke="#111827" stroke-width="4"/><circle cx="48" cy="46" r="8" fill="#FFF" stroke="#111827" stroke-width="3"/><circle cx="72" cy="46" r="8" fill="#FFF" stroke="#111827" stroke-width="3"/><circle cx="48" cy="46" r="3" fill="#111827"/><circle cx="72" cy="46" r="3" fill="#111827"/><ellipse cx="60" cy="70" rx="10" ry="12" fill="#7F1D1D" stroke="#111827" stroke-width="3"/><text x="16" y="36" fill="#DC2626" font-size="26" font-weight="900">!</text><text x="96" y="34" fill="#2563EB" font-size="24" font-weight="900">?</text></svg>`
+      },
+      25: {
+        rays: ['#581C87', '#FACC15'], tag: '!SUS', tagBg: '#FB923C', pillBg: '#14532D',
+        title: 'انت مش طبيعي أكيد مبرشم', titleColor: '#1E3A8A',
+        sub: 'الرادار قاري حاجة مش طبيعية، اعترف دلوقتي: الملخص تحت الكيبورد؟',
+        btn: 'والله بمجهودي!', btnBg: '#14532D',
+        svg: `<svg width="120" height="105" viewBox="0 0 120 105"><circle cx="58" cy="58" r="32" fill="#FDE047" stroke="#111827" stroke-width="4"/><path d="M20 38 Q58 24 96 38 L86 38 Q58 10 30 38 Z" fill="#92400E" stroke="#111827" stroke-width="4"/><line x1="39" y1="50" x2="54" y2="52" stroke="#111827" stroke-width="4"/><circle cx="46" cy="56" r="3" fill="#111827"/><path d="M44 74 Q58 68 70 74" fill="none" stroke="#111827" stroke-width="3.5" stroke-linecap="round"/><circle cx="76" cy="58" r="15" fill="#BAE6FD" stroke="#111827" stroke-width="4"/><line x1="87" y1="69" x2="105" y2="87" stroke="#78350F" stroke-width="6" stroke-linecap="round"/></svg>`
+      },
+      30: {
+        rays: ['#0284C7', '#FACC15'], tag: '!SHOCKED', tagBg: '#EF4444', pillBg: '#EA580C',
+        title: 'خخخخخخخ انت اللي حاطط الامتحان ولا إيه؟', titleColor: '#C2410C',
+        sub: 'حتى د. زياد شخصيًا مش حافظ نموذج الإجابة بالتسلسل ده!',
+        btn: 'سر المهنة بقى!', btnBg: '#14532D',
+        svg: `<svg width="130" height="105" viewBox="0 0 130 105"><polygon points="22,22 30,45 14,48 26,76 4,46 18,40" fill="#FDE047" stroke="#111827" stroke-width="2.5"/><polygon points="108,22 100,45 116,48 104,76 126,46 112,40" fill="#38BDF8" stroke="#111827" stroke-width="2.5"/><path d="M35 38 L46 14 L56 32 L65 10 L74 32 L84 14 L95 38" fill="#1E293B" stroke="#111827" stroke-width="3"/><circle cx="65" cy="56" r="28" fill="#FDE047" stroke="#111827" stroke-width="4"/><circle cx="54" cy="48" r="7" fill="#FFF" stroke="#111827" stroke-width="3"/><circle cx="76" cy="48" r="7" fill="#FFF" stroke="#111827" stroke-width="3"/><circle cx="54" cy="48" r="2.5" fill="#111827"/><circle cx="76" cy="48" r="2.5" fill="#111827"/><rect x="52" y="62" width="26" height="16" rx="6" fill="#7F1D1D" stroke="#111827" stroke-width="3"/><text x="65" y="99" text-anchor="middle" fill="#111827" font-size="11" font-weight="900">IQ 1000?</text></svg>`
+      },
+      35: {
+        rays: ['#0D9488', '#FDE047'], tag: '!VIRAL', tagBg: '#A3E635', pillBg: '#0F766E',
+        title: 'دماغك طلعت تريند!', titleColor: '#0F766E',
+        sub: 'إجاباتك بقت تسويق فيروسي في الدفعة كلها.. استمر يا بطل الـ 4Ps!',
+        btn: 'مكملين للعالمية!', btnBg: '#14532D',
+        svg: `<svg width="110" height="105" viewBox="0 0 110 105"><path d="M55 12 C72 28 74 56 68 72 L42 72 C36 56 38 28 55 12Z" fill="#FFFDF7" stroke="#111827" stroke-width="4"/><path d="M55 12 C62 20 66 28 67 34 L43 34 C44 28 48 20 55 12Z" fill="#EF4444" stroke="#111827" stroke-width="3"/><circle cx="55" cy="50" r="9" fill="#38BDF8" stroke="#111827" stroke-width="3"/><path d="M42 72 L30 82 L44 64 Z" fill="#EF4444" stroke="#111827" stroke-width="3"/><path d="M68 72 L80 82 L66 64 Z" fill="#EF4444" stroke="#111827" stroke-width="3"/><path d="M46 74 L55 96 L64 74 Z" fill="#F97316" stroke="#111827" stroke-width="3"/></svg>`
+      },
+      40: {
+        rays: ['#0F766E', '#FDE047'], tag: '!NO LOOK', tagBg: '#A7F3D0', pillBg: '#14532D',
+        title: 'طب حل وإنت مغمض قدّر مشاعر اللي حط الامتحان', titleColor: '#0F4C5C',
+        sub: 'ارحم مصمم الاختبار يا بطل، الأسئلة بتعيط في الزاوية!',
+        btn: 'طيب هفتح عين واحدة!', btnBg: '#14532D',
+        svg: `<svg width="120" height="105" viewBox="0 0 120 105"><ellipse cx="60" cy="18" rx="28" ry="8" fill="none" stroke="#EAB308" stroke-width="5"/><circle cx="60" cy="60" r="32" fill="#FDE047" stroke="#111827" stroke-width="4"/><rect x="26" y="42" width="68" height="20" rx="6" fill="#0F172A" stroke="#111827" stroke-width="3"/><text x="60" y="56" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="900">بدون نظر ✓</text><path d="M46 74 Q60 84 74 74" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round"/></svg>`
+      },
+      45: {
+        rays: ['#3730A3', '#22D3EE'], tag: '!AI MODE', tagBg: '#67E8F9', pillBg: '#4338CA',
+        title: 'دماغك شغالة بذكاء اصطناعي!', titleColor: '#3730A3',
+        sub: 'التحليل والتنبؤ عندك عدّى الروبوتات.. حتى الـ Chatbots بتاخد رأيك!',
+        btn: 'بشري بس خارق!', btnBg: '#14532D',
+        svg: `<svg width="120" height="105" viewBox="0 0 120 105"><polygon points="40,30 48,14 60,24 72,14 80,30" fill="#FACC15" stroke="#111827" stroke-width="3.5"/><rect x="28" y="30" width="64" height="54" rx="14" fill="#CBD5E1" stroke="#111827" stroke-width="4"/><rect x="38" y="42" width="44" height="22" rx="6" fill="#0F172A" stroke="#111827" stroke-width="2.5"/><circle cx="50" cy="53" r="5" fill="#22D3EE"/><circle cx="70" cy="53" r="5" fill="#22D3EE"/><line x1="48" y1="74" x2="72" y2="74" stroke="#111827" stroke-width="4" stroke-linecap="round"/></svg>`
+      },
+      50: {
+        rays: ['#0284C7', '#FDE047'], tag: '!LEGEND', tagBg: '#FDE047', pillBg: '#EA580C',
+        title: 'ربّع دماغك واحتل العالم', titleColor: '#C2410C',
+        sub: 'الكوكب كله بيحيّيك! رسميًا وصلت لمستوى مخلوقات تانية في مبادئ التسويق!',
+        btn: 'مستعد للامتحان!', btnBg: '#14532D',
+        svg: `<svg width="120" height="115" viewBox="0 0 120 115"><ellipse cx="60" cy="76" rx="46" ry="18" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="6,5" transform="rotate(-12 60 76)"/><circle cx="60" cy="82" r="24" fill="#1D4ED8" stroke="#111827" stroke-width="3.5"/><path d="M46 72 Q58 68 54 84 Q42 86 46 72Z" fill="#22C55E"/><path d="M66 76 Q76 74 78 88 Q68 92 66 76Z" fill="#22C55E"/><path d="M36 44 C28 32 42 20 60 28 C78 20 92 32 84 44 C88 54 70 60 60 54 C50 60 32 54 36 44Z" fill="#F472B6" stroke="#111827" stroke-width="3.5"/><polygon points="46,24 50,10 60,18 70,10 74,24" fill="#FACC15" stroke="#111827" stroke-width="3"/></svg>`
+      }
+    };
+
+    const WRONG_WARNING_MODAL = {
+      rays: ['#3B82F6', '#FEF08A'], tag: '!WAIT', tagBg: '#FDE047', pillBg: '#B91C1C',
+      title: 'اهدى يا ملك وركز', titleColor: '#B91C1C',
+      sub: 'لسه بدري.. خد نفس عميق واقرأ السؤال مرتين قبل ما تضغط!',
+      btn: 'حاضر هركز!', btnBg: '#B91C1C',
+      svg: `<svg width="110" height="100" viewBox="0 0 110 100"><polygon points="36,24 44,10 55,18 66,10 74,24" fill="#FACC15" stroke="#111827" stroke-width="3"/><circle cx="55" cy="56" r="32" fill="#FDE047" stroke="#111827" stroke-width="4"/><circle cx="44" cy="48" r="7" fill="#FFF" stroke="#111827" stroke-width="3"/><circle cx="66" cy="48" r="7" fill="#FFF" stroke="#111827" stroke-width="3"/><circle cx="44" cy="48" r="2.5" fill="#111827"/><circle cx="66" cy="48" r="2.5" fill="#111827"/><ellipse cx="55" cy="70" rx="8" ry="10" fill="#7F1D1D" stroke="#111827" stroke-width="3"/></svg>`
+    };
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & LOCAL STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'marketing_quiz_hub_v1';
+
+    function defaultTabState() {
+      return {
+        answers: {},       // qId -> boolean (tf) | number (mcq) | 'mastered'/'review' (essay)
+        notes: {},         // essay qId -> string
+        revealed: {},      // essay qId -> boolean
+        streak: 0,
+        wrongStreak: 0,
+        maxStreak: 0,
+        maxWrongStreak: 0
+      };
+    }
+
+    let state = {
+      activeTab: 'tf',
+      filter: 'all',
+      lecture: 'all',
+      search: '',
+      settings: { sound: true, popups: true, largeFont: false },
+      tabs: {
+        tf: defaultTabState(),
+        mcq: defaultTabState(),
+        essay: defaultTabState()
+      }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            settings: { ...state.settings, ...(parsed.settings || {}) },
+            tabs: {
+              tf: { ...defaultTabState(), ...(parsed.tabs?.tf || {}) },
+              mcq: { ...defaultTabState(), ...(parsed.tabs?.mcq || {}) },
+              essay: { ...defaultTabState(), ...(parsed.tabs?.essay || {}) }
+            }
+          };
+        }
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    // =========================================================================
+    // 4. WEB AUDIO API SOUND EFFECTS
+    // =========================================================================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, type, duration, startDelay = 0, gainVal = 0.14) {
+      if (!state.settings.sound) return;
+      try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + startDelay);
+        gain.gain.setValueAtTime(gainVal, ctx.currentTime + startDelay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + startDelay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + startDelay);
+        osc.stop(ctx.currentTime + startDelay + duration);
+      } catch (e) {}
+    }
+
+    function playCorrectSound() {
+      playTone(523.25, 'triangle', 0.12, 0);
+      playTone(659.25, 'triangle', 0.18, 0.08);
+    }
+    function playWrongSound() {
+      playTone(220, 'sawtooth', 0.18, 0, 0.1);
+      playTone(174.61, 'sawtooth', 0.25, 0.12, 0.1);
+    }
+    function playFanfareSound() {
+      playTone(523.25, 'triangle', 0.12, 0, 0.16);
+      playTone(659.25, 'triangle', 0.12, 0.1, 0.16);
+      playTone(783.99, 'triangle', 0.12, 0.2, 0.16);
+      playTone(1046.5, 'triangle', 0.35, 0.3, 0.18);
+    }
+
+    // =========================================================================
+    // 5. CONFETTI & POPUP MODALS
+    // =========================================================================
+    function launchConfetti() {
+      const colors = ['#FEEA6B', '#F97316', '#22C55E', '#38BDF8', '#F472B6', '#EF4444'];
+      for (let i = 0; i < 36; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        const size = Math.random() * 8 + 7;
+        el.style.width = size + 'px';
+        el.style.height = (size * 0.6) + 'px';
+        el.style.left = (Math.random() * 100) + 'vw';
+        el.style.backgroundColor = colors[i % colors.length];
+        el.style.border = '1.5px solid #111827';
+        el.style.animationDuration = (Math.random() * 1.6 + 1.4) + 's';
+        el.style.animationDelay = (Math.random() * 0.25) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3500);
+      }
+    }
+
+    function showComicModal(data, pillText, isCelebration) {
+      if (!state.settings.popups) return;
+      const modal = document.getElementById('streak-modal');
+      const rays = document.getElementById('streak-rays');
+      rays.style.background = `repeating-conic-gradient(from 0deg, ${data.rays[0]} 0deg 15deg, ${data.rays[1]} 15deg 30deg)`;
+
+      const sticker = document.getElementById('streak-sticker');
+      sticker.textContent = data.tag;
+      sticker.style.backgroundColor = data.tagBg;
+
+      const pill = document.getElementById('streak-pill');
+      pill.textContent = pillText;
+      pill.style.backgroundColor = data.pillBg;
+
+      document.getElementById('streak-svg-container').innerHTML = data.svg;
+      const titleEl = document.getElementById('streak-title');
+      titleEl.textContent = data.title;
+      titleEl.style.color = data.titleColor;
+      document.getElementById('streak-sub').textContent = data.sub;
+
+      const btn = document.getElementById('streak-btn');
+      btn.textContent = data.btn;
+      btn.style.backgroundColor = data.btnBg;
+
+      // Re-trigger pop animation
+      const card = document.getElementById('streak-card');
+      card.classList.remove('modal-pop');
+      void card.offsetWidth;
+      card.classList.add('modal-pop');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      if (isCelebration) {
+        playFanfareSound();
+        launchConfetti();
+      }
+    }
+
+    function closeStreakModal() {
+      const modal = document.getElementById('streak-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function triggerStreakPopup(count) {
+      const keys = Object.keys(STREAK_MILESTONES).map(Number);
+      const exact = STREAK_MILESTONES[count];
+      const data = exact || STREAK_MILESTONES[keys[(Math.floor(count / 5) - 1) % keys.length]];
+      showComicModal(data, `🔥 ${count} إجابة صحيحة متتالية`, true);
+    }
+
+    function triggerWrongWarningPopup(count) {
+      showComicModal(WRONG_WARNING_MODAL, `⚠️ ${count} أخطاء متتالية`, false);
+    }
+
+    // =========================================================================
+    // 6. HELPERS FOR ACTIVE TAB & STATS
+    // =========================================================================
+    function getQuestionsForTab(tab) {
+      if (tab === 'tf') return TF_QUESTIONS;
+      if (tab === 'mcq') return MCQ_QUESTIONS;
+      return ESSAY_QUESTIONS;
+    }
+
+    function isCorrectAnswer(tab, q, ans) {
+      if (ans === undefined) return null;
+      if (tab === 'tf') return ans === q.a;
+      if (tab === 'mcq') return ans === q.correctIndex;
+      return ans === 'mastered';
+    }
+
+    function computeStats(tab) {
+      const qs = getQuestionsForTab(tab);
+      const ts = state.tabs[tab];
+      let answered = 0, correct = 0, wrong = 0;
+      qs.forEach(q => {
+        const res = isCorrectAnswer(tab, q, ts.answers[q.id]);
+        if (res !== null) {
+          answered++;
+          if (res) correct++;
+          else wrong++;
+        }
+      });
+      return { total: qs.length, answered, remaining: qs.length - answered, correct, wrong, ts };
+    }
+
+    function randomPraise() {
+      return PRAISE_LIST[Math.floor(Math.random() * PRAISE_LIST.length)];
+    }
+
+    // =========================================================================
+    // 7. UI RENDERING
+    // =========================================================================
+    function applyFontSetting() {
+      document.body.classList.toggle('font-large', !!state.settings.largeFont);
+      document.getElementById('set-font-badge').textContent = state.settings.largeFont ? 'كبير' : 'عادي';
+      document.getElementById('set-sound-badge').textContent = state.settings.sound ? 'شغال ✓' : 'مقفل ✗';
+      document.getElementById('set-sound-badge').className = state.settings.sound
+        ? 'px-2.5 py-0.5 rounded-full text-xs font-black bg-[#14532D] text-white'
+        : 'px-2.5 py-0.5 rounded-full text-xs font-black bg-[#FEE2E2] text-[#B91C1C]';
+      document.getElementById('set-popups-badge').textContent = state.settings.popups ? 'شغال ✓' : 'مقفل ✗';
+      document.getElementById('set-popups-badge').className = state.settings.popups
+        ? 'px-2.5 py-0.5 rounded-full text-xs font-black bg-[#14532D] text-white'
+        : 'px-2.5 py-0.5 rounded-full text-xs font-black bg-[#FEE2E2] text-[#B91C1C]';
+    }
+
+    function updateTabsAndHero() {
+      const tab = state.activeTab;
+      const subtitles = {
+        tf: 'أسئلة صح وغلط لمادة مبادئ التسويق',
+        mcq: 'أسئلة اختيار من متعدد لمادة مبادئ التسويق',
+        essay: 'الأسئلة المقالية ومراجعة الإجابات النموذجية'
+      };
+      document.getElementById('hero-subtitle').textContent = subtitles[tab];
+      document.getElementById('stat-answered-label').textContent = tab === 'essay' ? 'تمت مراجعتها' : 'أجيب عنها';
+
+      ['tf', 'mcq', 'essay'].forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        const badge = document.getElementById('badge-' + t);
+        const isActive = t === tab;
+        btn.className = isActive
+          ? 'neo-btn px-2 py-2.5 text-xs sm:text-sm font-black flex flex-col items-center justify-center gap-1 bg-[#111827] text-white'
+          : 'neo-btn px-2 py-2.5 text-xs sm:text-sm font-black flex flex-col items-center justify-center gap-1 bg-[#FFFBEB] text-[#111827]';
+        badge.className = isActive
+          ? 'text-[11px] px-2 py-0.5 rounded-full font-black bg-[#FEEA6B] text-[#111827]'
+          : 'text-[11px] px-2 py-0.5 rounded-full font-black bg-[#111827]/10 text-[#111827]';
+      });
+
+      const stats = computeStats(tab);
+      // Header Pills
+      document.getElementById('header-correct-pill').textContent = `${stats.correct} ✓`;
+      document.getElementById('header-wrong-pill').textContent = `${stats.wrong} ✗`;
+      const mod = stats.ts.streak % 5;
+      const streakDisplay = stats.ts.streak > 0 && mod === 0 ? `5/5` : `${mod}/5`;
+      document.getElementById('header-streak-text').textContent = streakDisplay;
+
+      // Hero Stat Bars
+      document.getElementById('stat-total').textContent = stats.total;
+      document.getElementById('stat-answered').textContent = stats.answered;
+      document.getElementById('stat-remaining').textContent = stats.remaining;
+      document.getElementById('stat-max-correct').textContent = stats.ts.maxStreak;
+      document.getElementById('stat-max-wrong').textContent = stats.ts.maxWrongStreak;
+
+      // Filter Pills
+      const correctLbl = tab === 'essay' ? 'أتقنتها' : 'إجابات صحيحة';
+      const wrongLbl = tab === 'essay' ? 'تحتاج مراجعة' : 'إجابات خاطئة';
+      const pills = [
+        { k: 'all', lbl: `الكل (${stats.total})` },
+        { k: 'unanswered', lbl: `لم تُحل (${stats.remaining})` },
+        { k: 'correct', lbl: `${correctLbl} (${stats.correct})` },
+        { k: 'wrong', lbl: `${wrongLbl} (${stats.wrong})` }
+      ];
+      document.getElementById('filter-pills').innerHTML = pills.map(p => {
+        const active = state.filter === p.k;
+        return `<button onclick="setFilter('${p.k}')" class="neo-pill neo-pill-btn px-3 py-1 text-xs font-black ${active ? 'bg-[#111827] text-white' : 'bg-[#FFFDF5] text-[#111827]'}">${p.lbl}</button>`;
+      }).join('');
+
+      // Summary Card
+      const pct = stats.total ? Math.round((stats.correct / stats.total) * 100) : 0;
+      document.getElementById('sum-score').textContent = `${stats.correct} / ${stats.total}`;
+      document.getElementById('sum-percent').textContent = `${pct}%`;
+      document.getElementById('sum-wrong').textContent = stats.wrong;
+      document.getElementById('sum-max-wrong').textContent = stats.ts.maxWrongStreak;
+
+      let sumMsg = `أجب عن جميع الأسئلة الـ ${stats.total} ليظهر تقييمك النهائي الكوميدي!`;
+      if (stats.answered === stats.total && stats.total > 0) {
+        if (pct >= 90) sumMsg = 'أسطورة التسويق وفيليب كوتلر مصر! 🏆';
+        else if (pct >= 75) sumMsg = 'دحيح محترم وممتاز، محتاج تظبيط تريكات بسيطة! 💪';
+        else if (pct >= 50) sumMsg = 'مستوى كويس بس شد حيلك شوية في الملخص! 📚';
+        else sumMsg = 'كوباية شاي بلبن واقعد ذاكر الملخص من أول وجديد يا بطل! ☕';
+      }
+      document.getElementById('summary-subtitle').textContent = sumMsg;
+    }
+
+    function renderQuestions() {
+      const tab = state.activeTab;
+      const qs = getQuestionsForTab(tab);
+      const ts = state.tabs[tab];
+      const searchNorm = state.search.trim().toLowerCase();
+
+      const filtered = qs.filter(q => {
+        if (state.lecture !== 'all' && q.lecture !== state.lecture) return false;
+        if (searchNorm && !q.q.toLowerCase().includes(searchNorm) && !q.lecture.toLowerCase().includes(searchNorm)) return false;
+        const res = isCorrectAnswer(tab, q, ts.answers[q.id]);
+        if (state.filter === 'unanswered' && res !== null) return false;
+        if (state.filter === 'correct' && res !== true) return false;
+        if (state.filter === 'wrong' && res !== false) return false;
+        return true;
+      });
+
+      const container = document.getElementById('questions-container');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="neo-card p-8 text-center space-y-2 bg-[#FFFDF5]">
+            <div class="text-4xl">🔍</div>
+            <div class="text-base font-black">مفيش أسئلة مطابقة للفلتر ده!</div>
+            <button onclick="resetFilters()" class="neo-btn bg-[#FEEA6B] px-4 py-2 text-xs font-black mt-2">عرض جميع الأسئلة</button>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(q => {
+        const ans = ts.answers[q.id];
+        const qNum = String(q.id).padStart(2, '0');
+        const headerRow = `
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="bg-[#111827] text-white text-xs font-black px-2.5 py-0.5 rounded-lg">س ${qNum}</span>
+              <span class="bg-[#FEF9C3] border-2 border-[#111827] text-[#111827] text-[11px] font-black px-2 py-0.5 rounded-lg">${q.lecture}</span>
+            </div>
+          </div>
+          <p class="text-[15px] sm:text-base font-extrabold leading-relaxed text-[#111827] mb-3.5">${q.q}</p>
+        `;
+
+        if (tab === 'tf') {
+          const answered = ans !== undefined;
+          const isRight = answered && ans === q.a;
+          let trueClass = 'tf-btn-true', falseClass = 'tf-btn-false';
+          if (answered) {
+            if (ans === true) trueClass = isRight ? 'tf-btn-selected-correct' : 'tf-btn-selected-wrong';
+            else if (q.a === true) trueClass = 'tf-btn-reveal-correct';
+            if (ans === false) falseClass = isRight ? 'tf-btn-selected-correct' : 'tf-btn-selected-wrong';
+            else if (q.a === false) falseClass = 'tf-btn-reveal-correct';
+          }
+          let feedback = '';
+          if (answered) {
+            feedback = isRight
+              ? `<div class="mt-3 bg-[#DCFCE7] border-2 border-[#15803D] rounded-xl p-2.5 text-xs sm:text-sm font-black text-[#14532D]">✓ إجابة صحيحة! - ${randomPraise()}</div>`
+              : `<div class="mt-3 bg-[#FEE2E2] border-2 border-[#B91C1C] rounded-xl p-2.5 text-xs sm:text-sm font-bold text-[#7F1D1D]"><div class="font-black text-[#B91C1C] mb-0.5">✗ إجابة خاطئة — الإجابة الصحيحة هي: (${q.a ? 'صح ✓' : 'غلط ✗'})</div><div>${q.exp}</div></div>`;
+          }
+          return `
+            <article id="qcard-tf-${q.id}" class="neo-card p-4">
+              ${headerRow}
+              <div class="grid grid-cols-2 gap-2.5">
+                <button ${answered ? 'disabled' : ''} onclick="answerTF(${q.id}, true)" class="neo-btn py-2.5 text-sm sm:text-base font-black ${trueClass}">✓ صح</button>
+                <button ${answered ? 'disabled' : ''} onclick="answerTF(${q.id}, false)" class="neo-btn py-2.5 text-sm sm:text-base font-black ${falseClass}">✗ غلط</button>
+              </div>
+              ${feedback}
+            </article>`;
+        }
+
+        if (tab === 'mcq') {
+          const answered = ans !== undefined;
+          const isRight = answered && ans === q.correctIndex;
+          const letters = ['أ', 'ب', 'ج', 'د'];
+          const optsHtml = q.opts.map((opt, idx) => {
+            let cls = 'mcq-opt';
+            if (answered) {
+              if (idx === ans) cls = isRight ? 'tf-btn-selected-correct' : 'tf-btn-selected-wrong';
+              else if (idx === q.correctIndex) cls = 'tf-btn-reveal-correct';
+            }
+            return `<button ${answered ? 'disabled' : ''} onclick="answerMCQ(${q.id}, ${idx})" class="w-full text-right rounded-xl px-3.5 py-2.5 text-sm font-extrabold flex items-center gap-2 ${cls}">
+              <span class="w-6 h-6 rounded-full border-2 border-current flex items-center justify-center text-xs font-black shrink-0">${letters[idx]}</span>
+              <span>${opt}</span>
+            </button>`;
+          }).join('');
+          let feedback = '';
+          if (answered) {
+            feedback = isRight
+              ? `<div class="mt-3 bg-[#DCFCE7] border-2 border-[#15803D] rounded-xl p-2.5 text-xs sm:text-sm font-black text-[#14532D]">✓ إجابة صحيحة! - ${randomPraise()} <div class="font-bold text-[#15803D] mt-0.5">${q.exp}</div></div>`
+              : `<div class="mt-3 bg-[#FEE2E2] border-2 border-[#B91C1C] rounded-xl p-2.5 text-xs sm:text-sm font-bold text-[#7F1D1D]"><div class="font-black text-[#B91C1C] mb-0.5">✗ إجابة خاطئة — الإجابة الصحيحة: (${q.opts[q.correctIndex]})</div><div>${q.exp}</div></div>`;
+          }
+          return `
+            <article id="qcard-mcq-${q.id}" class="neo-card p-4">
+              ${headerRow}
+              <div class="space-y-2">${optsHtml}</div>
+              ${feedback}
+            </article>`;
+        }
+
+        // ESSAY TAB
+        const isRevealed = !!ts.revealed[q.id];
+        const noteVal = (ts.notes[q.id] || '').replace(/</g, '&lt;');
+        const ansHtml = isRevealed ? `
+          <div class="mt-3 bg-[#FFFDF2] border-2 border-[#111827] rounded-xl p-3 space-y-1.5">
+            <div class="text-xs font-black text-[#1E3A8A] mb-1">📌 الإجابة النموذجية من الملخص:</div>
+            <ul class="space-y-1.5 list-disc pr-4 text-xs sm:text-sm font-bold text-[#111827]">
+              ${q.modelAnswerLines.map(line => `<li>${line}</li>`).join('')}
+            </ul>
+          </div>` : '';
+        const statusBadge = ans === 'mastered'
+          ? `<div class="mt-2.5 bg-[#DCFCE7] border-2 border-[#15803D] rounded-xl p-2 text-center text-xs font-black text-[#14532D]">✓ تمت مراجعتها وحفظها بنجاح!</div>`
+          : (ans === 'review' ? `<div class="mt-2.5 bg-[#FEE2E2] border-2 border-[#B91C1C] rounded-xl p-2 text-center text-xs font-black text-[#B91C1C]">✗ مضافة لقائمة المراجعة</div>` : '');
+
+        return `
+          <article id="qcard-essay-${q.id}" class="neo-card p-4">
+            ${headerRow}
+            <textarea rows="2" oninput="saveEssayNote(${q.id}, this.value)"
+              placeholder="اكتب إجابتك هنا للتدريب..."
+              class="w-full border-[#111827] rounded-xl p-2.5 text-sm font-bold bg-[#FFFDF5] mb-2.5 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+              style="border-width: 2px;">${noteVal}</textarea>
+            <button onclick="toggleRevealEssay(${q.id})"
+              class="neo-btn w-full bg-[#DBEAFE] text-[#1E3A8A] py-2 text-sm font-black mb-2.5">
+              ${isRevealed ? '🙈 إخفاء الإجابة النموذجية' : '👁️ إظهار الإجابة النموذجية'}
+            </button>
+            ${ansHtml}
+            <div class="grid grid-cols-2 gap-2.5 mt-3">
+              <button onclick="answerEssay(${q.id}, 'mastered')"
+                class="neo-btn py-2 text-xs sm:text-sm font-black ${ans === 'mastered' ? 'tf-btn-selected-correct' : 'tf-btn-true'}">
+                ✓ حفظتها / صح
+              </button>
+              <button onclick="answerEssay(${q.id}, 'review')"
+                class="neo-btn py-2 text-xs sm:text-sm font-black ${ans === 'review' ? 'tf-btn-selected-wrong' : 'tf-btn-false'}">
+                ✗ محتاجة مراجعة
+              </button>
+            </div>
+            ${statusBadge}
+          </article>`;
+      }).join('');
+    }
+
+    function renderAll() {
+      applyFontSetting();
+      updateTabsAndHero();
+      renderQuestions();
+    }
+
+    // =========================================================================
+    // 8. ANSWER HANDLERS & STREAK LOGIC
+    // =========================================================================
+    function recordOutcome(tab, isCorrect) {
+      const ts = state.tabs[tab];
+      if (isCorrect) {
+        ts.streak++;
+        ts.wrongStreak = 0;
+        if (ts.streak > ts.maxStreak) ts.maxStreak = ts.streak;
+        playCorrectSound();
+        if (ts.streak > 0 && ts.streak % 5 === 0) {
+          setTimeout(() => triggerStreakPopup(ts.streak), 160);
+        }
+      } else {
+        ts.wrongStreak++;
+        ts.streak = 0;
+        if (ts.wrongStreak > ts.maxWrongStreak) ts.maxWrongStreak = ts.wrongStreak;
+        playWrongSound();
+        if (ts.wrongStreak > 0 && ts.wrongStreak % 3 === 0) {
+          setTimeout(() => triggerWrongWarningPopup(ts.wrongStreak), 160);
+        }
+      }
+      saveState();
+      renderAll();
+    }
+
+    function answerTF(id, val) {
+      const ts = state.tabs.tf;
+      if (ts.answers[id] !== undefined) return;
+      ts.answers[id] = val;
+      const q = TF_QUESTIONS.find(item => item.id === id);
+      recordOutcome('tf', val === q.a);
+    }
+
+    function answerMCQ(id, idx) {
+      const ts = state.tabs.mcq;
+      if (ts.answers[id] !== undefined) return;
+      ts.answers[id] = idx;
+      const q = MCQ_QUESTIONS.find(item => item.id === id);
+      recordOutcome('mcq', idx === q.correctIndex);
+    }
+
+    function toggleRevealEssay(id) {
+      const ts = state.tabs.essay;
+      ts.revealed[id] = !ts.revealed[id];
+      saveState();
+      renderQuestions();
+    }
+
+    function saveEssayNote(id, val) {
+      state.tabs.essay.notes[id] = val;
+      saveState();
+    }
+
+    function answerEssay(id, status) {
+      const ts = state.tabs.essay;
+      const prev = ts.answers[id];
+      ts.answers[id] = status;
+      if (prev === undefined) {
+        recordOutcome('essay', status === 'mastered');
+      } else {
+        saveState();
+        renderAll();
+      }
+    }
+
+    // =========================================================================
+    // 9. NAVIGATION, FILTERS & SETTINGS ACTIONS
+    // =========================================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      state.filter = 'all';
+      saveState();
+      renderAll();
+    }
+
+    function setFilter(f) {
+      state.filter = f;
+      renderAll();
+    }
+
+    function onLectureChange(val) {
+      state.lecture = val;
+      renderQuestions();
+    }
+
+    function onSearchInput(val) {
+      state.search = val;
+      renderQuestions();
+    }
+
+    function resetFilters() {
+      state.filter = 'all';
+      state.lecture = 'all';
+      state.search = '';
+      document.getElementById('lecture-filter').value = 'all';
+      document.getElementById('search-input').value = '';
+      renderAll();
+    }
+
+    function jumpToFirstUnanswered() {
+      const tab = state.activeTab;
+      const qs = getQuestionsForTab(tab);
+      const ts = state.tabs[tab];
+      const target = qs.find(q => ts.answers[q.id] === undefined);
+      if (!target) {
+        document.getElementById('summary-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      if (state.filter !== 'all' && state.filter !== 'unanswered') {
+        state.filter = 'all';
+        renderAll();
+      }
+      if (state.lecture !== 'all' && state.lecture !== target.lecture) {
+        state.lecture = 'all';
+        document.getElementById('lecture-filter').value = 'all';
+        renderAll();
+      }
+      setTimeout(() => {
+        const el = document.getElementById(`qcard-${tab}-${target.id}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.remove('highlight-pulse');
+          void el.offsetWidth;
+          el.classList.add('highlight-pulse');
+        }
+      }, 60);
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openSettings() {
+      const m = document.getElementById('settings-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeSettings() {
+      const m = document.getElementById('settings-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function toggleSetting(key) {
+      state.settings[key] = !state.settings[key];
+      saveState();
+      applyFontSetting();
+    }
+
+    let pendingResetAll = false;
+    function openResetConfirm() {
+      pendingResetAll = false;
+      document.getElementById('confirm-title').textContent = 'إعادة ضبط القسم الحالي؟';
+      document.getElementById('confirm-desc').textContent = 'سيتم مسح جميع إجابات وسلاسل هذا القسم للبدء من جديد.';
+      const m = document.getElementById('confirm-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function openResetAllConfirm() {
+      closeSettings();
+      pendingResetAll = true;
+      document.getElementById('confirm-title').textContent = 'مسح جميع الأقسام بالكامل؟';
+      document.getElementById('confirm-desc').textContent = 'سيتم مسح إجابات (صح وغلط، اختر، مقالي) كلها نهائياً!';
+      const m = document.getElementById('confirm-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const m = document.getElementById('confirm-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function executeConfirmReset() {
+      if (pendingResetAll) {
+        state.tabs.tf = defaultTabState();
+        state.tabs.mcq = defaultTabState();
+        state.tabs.essay = defaultTabState();
+      } else {
+        state.tabs[state.activeTab] = defaultTabState();
+      }
+      saveState();
+      closeConfirmModal();
+      renderAll();
+      scrollToTop();
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
